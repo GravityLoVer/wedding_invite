@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>신랑 ♥ 신부 결혼합니다</title>
+
+<!-- 카카오톡/문자 링크 미리보기 (배포 후 URL을 실제 주소로 바꾸세요) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="신랑 ♥ 신부 결혼합니다">
+<meta property="og:description" content="2027년 5월 15일 토요일 오후 1시 · 예식장 이름">
+<meta property="og:image" content="https://아이디.github.io/wedding/images/og.jpg">
+<meta property="og:url" content="https://아이디.github.io/wedding/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#fbf9f6; --paper:#ffffff; --ink:#3d3a36; --sub:#8a847c;
+    --line:#ece7e0; --accent:#b98b73; --accent-soft:#f4ebe5;
+    --serif:'Gowun Batang', serif; --sans:'Noto Sans KR', sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#efebe6;color:var(--ink);font-family:var(--sans);font-weight:300;
+       -webkit-font-smoothing:antialiased;line-height:1.8;word-break:keep-all}
+  .wrap{max-width:430px;margin:0 auto;background:var(--bg);min-height:100vh;overflow:hidden}
+  section{padding:72px 28px;text-align:center}
+  .label{font-family:var(--serif);letter-spacing:.35em;font-size:12px;color:var(--accent);margin-bottom:14px}
+  h2{font-family:var(--serif);font-weight:400;font-size:21px;margin-bottom:32px}
+  .divider{width:1px;height:40px;background:var(--line);margin:0 auto}
+
+  /* Hero */
+  .hero{padding:0;position:relative}
+  .hero-img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:linear-gradient(160deg,#e8ddd3,#cdb9aa)}
+  .hero-text{padding:44px 28px 56px}
+  .hero-date{font-family:var(--serif);letter-spacing:.2em;font-size:13px;color:var(--sub)}
+  .hero-names{font-family:var(--serif);font-size:26px;margin:16px 0 10px;letter-spacing:.08em}
+  .hero-names span{color:var(--accent);font-size:18px;margin:0 10px;vertical-align:middle}
+  .hero-place{font-size:14px;color:var(--sub)}
+
+  /* Greeting */
+  .greeting p{font-family:var(--serif);font-size:15px;line-height:2.2;white-space:pre-line}
+  .parents{margin-top:44px;font-size:15px;line-height:2.3}
+  .parents b{font-weight:500}
+  .parents small{color:var(--sub);font-size:13px;margin:0 4px}
+  .contact-btn{margin-top:28px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);
+       background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:13px;padding:11px 20px;
+       border-radius:999px;cursor:pointer;text-decoration:none;transition:.2s}
+  .btn:active{transform:scale(.97);background:var(--accent-soft)}
+  .btn.full{width:100%;border-radius:10px}
+
+  /* Calendar */
+  .calendar{background:var(--paper);border-radius:14px;padding:26px 18px;border:1px solid var(--line)}
+  .cal-title{font-family:var(--serif);font-size:17px;margin-bottom:18px}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:8px;font-size:13px}
+  .cal-grid .dow{color:var(--sub);font-size:12px;padding-bottom:6px}
+  .cal-grid .sun{color:#d06c6c}
+  .cal-grid .day{height:34px;display:flex;align-items:center;justify-content:center}
+  .cal-grid .day.on span{background:var(--accent);color:#fff;width:34px;height:34px;border-radius:50%;
+       display:flex;align-items:center;justify-content:center;font-weight:500}
+  .dday{margin-top:28px;font-family:var(--serif);font-size:15px}
+  .dday b{color:var(--accent);font-weight:700}
+  .countdown{display:flex;justify-content:center;gap:10px;margin-top:18px}
+  .countdown div{background:var(--paper);border:1px solid var(--line);border-radius:10px;width:62px;padding:10px 0}
+  .countdown strong{display:block;font-family:var(--serif);font-size:20px;font-weight:400}
+  .countdown small{font-size:11px;color:var(--sub)}
+
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .gallery img{width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer;display:block;background:#e6dcd3}
+  .lightbox{position:fixed;inset:0;background:rgba(20,18,16,.94);display:none;align-items:center;justify-content:center;z-index:50}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:100%;max-height:82vh;object-fit:contain}
+  .lb-close,.lb-nav{position:absolute;background:none;border:none;color:#fff;font-size:28px;cursor:pointer;padding:16px}
+  .lb-close{top:10px;right:10px}
+  .lb-prev{left:0;top:50%;transform:translateY(-50%)}
+  .lb-next{right:0;top:50%;transform:translateY(-50%)}
+  .lb-count{position:absolute;bottom:24px;color:#ccc;font-size:13px}
+
+  /* Location */
+  .place-name{font-family:var(--serif);font-size:18px}
+  .place-addr{font-size:14px;color:var(--sub);margin:6px 0 22px}
+  .map-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .map-btns .btn{border-radius:10px;padding:12px 0}
+  .transport{text-align:left;margin-top:36px;border-top:1px solid var(--line)}
+  .transport div{padding:18px 4px;border-bottom:1px solid var(--line)}
+  .transport h3{font-size:14px;font-weight:500;margin-bottom:4px}
+  .transport p{font-size:13px;color:var(--sub);white-space:pre-line}
+
+  /* Accounts */
+  .acc-group{margin-bottom:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper);text-align:left}
+  .acc-head{width:100%;display:flex;justify-content:space-between;align-items:center;padding:16px 18px;background:none;border:none;
+       font-family:var(--sans);font-size:14px;color:var(--ink);cursor:pointer}
+  .acc-head .arrow{transition:.25s;color:var(--sub)}
+  .acc-group.open .arrow{transform:rotate(180deg)}
+  .acc-body{display:none;border-top:1px solid var(--line)}
+  .acc-group.open .acc-body{display:block}
+  .acc-row{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-size:13px}
+  .acc-row+.acc-row{border-top:1px dashed var(--line)}
+  .acc-row .who{color:var(--sub);font-size:12px}
+  .acc-row .num{font-size:14px}
+  .acc-row .btn{padding:7px 12px;font-size:12px}
+
+  /* Share & footer */
+  .share{display:flex;flex-direction:column;gap:10px}
+  footer{padding:36px 0 48px;font-size:11px;color:#b5aea6;text-align:center}
+
+  .toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%) translateY(20px);background:rgba(50,46,42,.92);
+       color:#fff;font-size:13px;padding:10px 20px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none;z-index:60}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .fade{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+  .fade.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 1. 메인 -->
+  <section class="hero">
+    <img class="hero-img" id="heroImg" alt="">
+    <div class="hero-text">
+      <p class="hero-date" id="heroDate"></p>
+      <h1 class="hero-names" id="heroNames"></h1>
+      <p class="hero-place" id="heroPlace"></p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 2. 인사말 -->
+  <section class="greeting fade">
+    <p class="label">INVITATION</p>
+    <h2>소중한 분들을 초대합니다</h2>
+    <p id="greetingText"></p>
+    <div class="parents" id="parents"></div>
+  </section>
+
+  <!-- 3. 날짜 -->
+  <section class="fade" style="background:var(--accent-soft)">
+    <p class="label">WEDDING DAY</p>
+    <h2 id="dateLong"></h2>
+    <div class="calendar">
+      <p class="cal-title" id="calTitle"></p>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+    <div class="countdown" id="countdown"></div>
+    <p class="dday" id="dday"></p>
+    <div style="margin-top:22px"><button class="btn" id="icsBtn">📅 내 캘린더에 저장</button></div>
+  </section>
+
+  <!-- 4. 갤러리 -->
+  <section class="fade" style="padding-left:0;padding-right:0">
+    <p class="label">GALLERY</p>
+    <h2>우리의 순간</h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- 5. 오시는 길 -->
+  <section class="fade">
+    <p class="label">LOCATION</p>
+    <h2>오시는 길</h2>
+    <p class="place-name" id="placeName"></p>
+    <p class="place-addr" id="placeAddr"></p>
+    <div class="map-btns">
+      <a class="btn" id="naverMap" target="_blank" rel="noopener">네이버지도</a>
+      <a class="btn" id="kakaoMap" target="_blank" rel="noopener">카카오맵</a>
+      <a class="btn" id="tmap">티맵</a>
+    </div>
+    <div style="margin-top:10px"><button class="btn full" id="copyAddr">주소 복사하기</button></div>
+    <div class="transport" id="transport"></div>
+  </section>
+
+  <!-- 6. 마음 전하실 곳 -->
+  <section class="fade" style="background:var(--accent-soft)">
+    <p class="label">ACCOUNT</p>
+    <h2>마음 전하실 곳</h2>
+    <p style="font-size:13px;color:var(--sub);margin:-18px 0 26px">참석이 어려우신 분들을 위해 적어두었습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
+    <div id="accounts"></div>
+  </section>
+
+  <!-- 7. 공유 -->
+  <section class="fade">
+    <div class="share">
+      <button class="btn full" id="shareBtn">청첩장 공유하기</button>
+      <button class="btn full" id="copyLink">링크 복사하기</button>
+    </div>
+  </section>
+
+  <footer>Made with love</footer>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose" aria-label="닫기">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="이전">‹</button>
+  <img id="lbImg" alt="">
+  <button class="lb-nav lb-next" id="lbNext" aria-label="다음">›</button>
+  <span class="lb-count" id="lbCount"></span>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   ✏️ 여기만 수정하면 됩니다
+   ========================================================= */
+const CONFIG = {
+  groom: { name: "신랑이름", father: "아버지", mother: "어머니", order: "장남", phone: "010-0000-0000" },
+  bride: { name: "신부이름", father: "아버지", mother: "어머니", order: "장녀", phone: "010-0000-0000" },
+
+  // 예식 일시 (24시간제)
+  date: "2027-05-15T13:00:00",
+
+  venue: {
+    name: "○○웨딩홀 3층 그랜드홀",
+    address: "서울특별시 ○○구 ○○로 123",
+    searchKeyword: "○○웨딩홀",          // 지도 앱에서 검색할 키워드
+    lat: 37.5665, lng: 126.9780          // 티맵 길안내용 좌표
+  },
+
+  greeting:
+`서로가 마주 보며 다져온 사랑을
+이제 함께 한 곳을 바라보며
+걸어가려 합니다.
+
+저희 두 사람의 새로운 시작에
+귀한 걸음 하시어
+축복해 주시면 감사하겠습니다.`,
+
+  transport: [
+    { title: "지하철", desc: "○호선 ○○역 ○번 출구 도보 5분" },
+    { title: "버스",   desc: "○○○, ○○○번 ○○정류장 하차" },
+    { title: "주차",   desc: "건물 내 지하주차장 2시간 무료" }
+  ],
+
+  accounts: {
+    groom: [
+      { who: "신랑", bank: "○○은행", number: "000-0000-0000", holder: "신랑이름" },
+      { who: "신랑 아버지", bank: "○○은행", number: "000-0000-0000", holder: "아버지" }
+    ],
+    bride: [
+      { who: "신부", bank: "○○은행", number: "000-0000-0000", holder: "신부이름" },
+      { who: "신부 어머니", bank: "○○은행", number: "000-0000-0000", holder: "어머니" }
+    ]
+  },
+
+  // images 폴더에 넣은 파일 이름
+  mainPhoto: "images/main.jpg",
+  gallery: ["images/01.jpg","images/02.jpg","images/03.jpg","images/04.jpg","images/05.jpg","images/06.jpg"]
+};
+/* ========================================================= */
+
+const $ = id => document.getElementById(id);
+const W = new Date(CONFIG.date);
+const DOW = ["일","월","화","수","목","금","토"];
+const pad = n => String(n).padStart(2,"0");
+const hourText = d => { const h=d.getHours(), m=d.getMinutes(); return `${h<12?"오전":"오후"} ${h%12||12}시${m?` ${m}분`:""}`; };
+
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),1800); }
+async function copy(text,msg){
+  try{ await navigator.clipboard.writeText(text); }
+  catch{ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  toast(msg||"복사되었습니다");
+}
+// 이미지 없을 때 빈 배경으로 표시
+function safeImg(img,src){ img.src=src; img.onerror=()=>{ img.onerror=null; img.src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="; }; }
+
+// Hero
+safeImg($("heroImg"), CONFIG.mainPhoto);
+$("heroDate").textContent = `${W.getFullYear()}. ${pad(W.getMonth()+1)}. ${pad(W.getDate())} ${DOW[W.getDay()].toUpperCase()}`;
+$("heroNames").innerHTML = `${CONFIG.groom.name}<span>♥</span>${CONFIG.bride.name}`;
+$("heroPlace").textContent = `${DOW[W.getDay()]}요일 ${hourText(W)} · ${CONFIG.venue.name}`;
+document.title = `${CONFIG.groom.name} ♥ ${CONFIG.bride.name} 결혼합니다`;
+
+// Greeting
+$("greetingText").textContent = CONFIG.greeting;
+const p = (s,role) => `<b>${s.father}</b> · <b>${s.mother}</b><small>의 ${s.order}</small> ${s.name}`;
+$("parents").innerHTML = `${p(CONFIG.groom)}<br>${p(CONFIG.bride)}
+  <div class="contact-btn">
+    <a class="btn" href="tel:${CONFIG.groom.phone}">📞 신랑에게 연락</a>
+    <a class="btn" href="tel:${CONFIG.bride.phone}">📞 신부에게 연락</a>
+  </div>`;
+
+// Calendar
+$("dateLong").textContent = `${W.getFullYear()}년 ${W.getMonth()+1}월 ${W.getDate()}일 ${DOW[W.getDay()]}요일 ${hourText(W)}`;
+$("calTitle").textContent = `${W.getFullYear()}. ${W.getMonth()+1}`;
+(function(){
+  const g=$("calGrid"); let h="";
+  DOW.forEach((d,i)=> h+=`<div class="dow ${i===0?"sun":""}">${d}</div>`);
+  const first=new Date(W.getFullYear(),W.getMonth(),1).getDay();
+  const last=new Date(W.getFullYear(),W.getMonth()+1,0).getDate();
+  for(let i=0;i<first;i++) h+=`<div></div>`;
+  for(let d=1;d<=last;d++){
+    const dow=(first+d-1)%7;
+    h+=`<div class="day ${d===W.getDate()?"on":""} ${dow===0?"sun":""}"><span>${d}</span></div>`;
+  }
+  g.innerHTML=h;
+})();
+
+function tick(){
+  const diff=W-new Date();
+  const t0=new Date(); t0.setHours(0,0,0,0);
+  const w0=new Date(W); w0.setHours(0,0,0,0);
+  const days=Math.round((w0-t0)/86400000);   // 달력 기준 D-day
+  if(diff>0){
+    const s=Math.floor(diff/1000);
+    const parts=[[Math.floor(s/86400),"DAYS"],[Math.floor(s%86400/3600),"HOUR"],[Math.floor(s%3600/60),"MIN"],[s%60,"SEC"]];
+    $("countdown").innerHTML=parts.map(([v,l])=>`<div><strong>${v}</strong><small>${l}</small></div>`).join("");
+    $("dday").innerHTML=`${CONFIG.groom.name} ♥ ${CONFIG.bride.name}의 결혼식이 <b>${days}일</b> 남았습니다`;
+  } else {
+    $("countdown").innerHTML="";
+    $("dday").innerHTML= days===0 ? `<b>오늘</b> 결혼합니다 ♥` : `저희 결혼한 지 <b>${-days+1}일</b>째 입니다 ♥`;
+  }
+}
+tick(); setInterval(tick,1000);
+
+// .ics 캘린더 저장
+$("icsBtn").onclick=()=>{
+  const fmt=d=>`${d.getUTCFullYear()}${pad(d.getUTCMonth()+1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
+  const end=new Date(W.getTime()+2*3600000);
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//wedding//KO","BEGIN:VEVENT",
+    `UID:${W.getTime()}@wedding`,`DTSTAMP:${fmt(new Date())}`,`DTSTART:${fmt(W)}`,`DTEND:${fmt(end)}`,
+    `SUMMARY:${CONFIG.groom.name} ♥ ${CONFIG.bride.name} 결혼식`,
+    `LOCATION:${CONFIG.venue.name} (${CONFIG.venue.address})`,
+    "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:내일 결혼식","END:VALARM",
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+  a.download="wedding.ics"; a.click();
+};
+
+// Gallery + lightbox
+let cur=0;
+$("gallery").innerHTML = CONFIG.gallery.map((s,i)=>`<img data-i="${i}" alt="">`).join("");
+document.querySelectorAll("#gallery img").forEach((img,i)=>{ safeImg(img,CONFIG.gallery[i]); img.onclick=()=>openLb(i); });
+function openLb(i){ cur=i; $("lbImg").src=CONFIG.gallery[i]; $("lbCount").textContent=`${i+1} / ${CONFIG.gallery.length}`; $("lightbox").classList.add("open"); }
+function move(d){ openLb((cur+d+CONFIG.gallery.length)%CONFIG.gallery.length); }
+$("lbClose").onclick=()=>$("lightbox").classList.remove("open");
+$("lbPrev").onclick=()=>move(-1); $("lbNext").onclick=()=>move(1);
+$("lightbox").onclick=e=>{ if(e.target.id==="lightbox") $("lightbox").classList.remove("open"); };
+let sx=0;
+$("lightbox").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+$("lightbox").addEventListener("touchend",e=>{ const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>50) move(dx<0?1:-1); });
+
+// Location
+const v=CONFIG.venue, q=encodeURIComponent(v.searchKeyword);
+$("placeName").textContent=v.name; $("placeAddr").textContent=v.address;
+$("naverMap").href=`https://map.naver.com/p/search/${q}`;
+$("kakaoMap").href=`https://map.kakao.com/link/search/${q}`;
+$("tmap").href=`tmap://route?goalname=${q}&goalx=${v.lng}&goaly=${v.lat}`;
+$("copyAddr").onclick=()=>copy(v.address,"주소가 복사되었습니다");
+$("transport").innerHTML=CONFIG.transport.map(t=>`<div><h3>${t.title}</h3><p>${t.desc}</p></div>`).join("");
+
+// Accounts
+const accHtml=(title,list)=>`<div class="acc-group">
+  <button class="acc-head">${title}<span class="arrow">▾</span></button>
+  <div class="acc-body">${list.map(a=>`<div class="acc-row">
+    <div><div class="who">${a.who} · ${a.holder}</div><div class="num">${a.bank} ${a.number}</div></div>
+    <button class="btn" data-copy="${a.bank} ${a.number} ${a.holder}">복사</button></div>`).join("")}</div></div>`;
+$("accounts").innerHTML=accHtml("신랑측 계좌번호",CONFIG.accounts.groom)+accHtml("신부측 계좌번호",CONFIG.accounts.bride);
+document.querySelectorAll(".acc-head").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copy(b.dataset.copy,"계좌번호가 복사되었습니다"));
+
+// Share
+$("copyLink").onclick=()=>copy(location.href,"링크가 복사되었습니다");
+$("shareBtn").onclick=async()=>{
+  if(navigator.share){ try{ await navigator.share({title:document.title,url:location.href}); }catch{} }
+  else copy(location.href,"링크가 복사되었습니다");
+};
+
+// 스크롤 페이드인
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.15});
+document.querySelectorAll(".fade").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
