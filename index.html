@@ -8,7 +8,7 @@
 <!-- 카카오톡/문자 링크 미리보기 (배포 후 URL을 실제 주소로 바꾸세요) -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="최문혁♥주수현 결혼합니다">
-<meta property="og:description" content="2027년 3월 7일 일요일 12시40분 · 라마다호텔 신도림">
+<meta property="og:description" content="저희 결혼식에 초대합니다">
 <meta property="og:image" content="https://gravitylover.github.io/wedding_invite/images/og.jpg">
 <meta property="og:url" content="https://gravitylover.github.io/wedding_invite/">
 
@@ -216,7 +216,7 @@ const CONFIG = {
   date: "2027-03-07T12:40:00",
 
   venue: {
-    name: "라마다 서울 신도림 하늘정원홀",
+    name: "라마다 서울 신도림 호텔",
     address: "서울 구로구 경인로 624",
     searchKeyword: "라마다 서울 신도림",
     lat: 37.0000, lng: 126.0000   // 구글지도에서 호텔 꾹 눌러서 나온 값으로 교체
@@ -233,7 +233,7 @@ const CONFIG = {
 
   transport: [
     { title: "지하철", desc: "1·2호선 신도림역 1번 출구 도보 5분\n셔틀버스 타는 곳: 신도림역 1번 출구" },
-    { title: "주차",   desc: "주차장 주소: 서울 구로구 ○○로 ○○\n(지번: 신도림동 427-3)" }
+    { title: "주차",   desc: "서울특별시 구로구 신도림동 427-3" }
   ],
 
   accounts: {
@@ -271,9 +271,9 @@ function safeImg(img,src){ img.src=src; img.onerror=()=>{ img.onerror=null; img.
 
 // Hero
 safeImg($("heroImg"), CONFIG.mainPhoto);
-$("heroDate").textContent = `${W.getFullYear()}. ${pad(W.getMonth()+1)}. ${pad(W.getDate())} ${DOW[W.getDay()].toUpperCase()}`;
+$("heroDate").style.display = "none";
 $("heroNames").innerHTML = `${CONFIG.groom.name}<span>♥</span>${CONFIG.bride.name}`;
-$("heroPlace").innerHTML = `${DOW[W.getDay()]}요일 ${hourText(W)}<br>${CONFIG.venue.name}`;
+$("heroPlace").innerHTML = `${W.getFullYear()}. ${pad(W.getMonth()+1)}. ${pad(W.getDate())}. ${pad(W.getHours())}:${pad(W.getMinutes())}<br>${CONFIG.venue.name}`;
 document.title = `${CONFIG.groom.name} ♥ ${CONFIG.bride.name} 결혼합니다`;
 
 // Greeting
