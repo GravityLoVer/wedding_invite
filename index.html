@@ -32,20 +32,19 @@
   h2{font-family:var(--serif);font-weight:400;font-size:21px;margin-bottom:32px}
   .divider{width:1px;height:40px;background:var(--line);margin:0 auto}
 
-  /* Hero : 첫 화면은 사진 + Happy Wedding */
-  .hero{padding:0;position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
-  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;background:linear-gradient(160deg,#e8ddd3,#cdb9aa)}
-  .hello{position:absolute;left:0;right:0;top:12%;z-index:2;text-align:center;margin:0;
-       font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(42px,12.5vw,60px);line-height:1;color:#2b3a52;
-       text-shadow:0 0 12px rgba(255,255,255,.55);white-space:nowrap}
-  .hello .ch{display:inline-block;opacity:0;transform:translateY(6px);filter:blur(4px);
-       animation:write .55s ease-out forwards}
-  .hello .sp{display:inline-block;width:.28em}
-  @keyframes write{to{opacity:1;transform:none;filter:blur(0)}}
-  @media (prefers-reduced-motion:reduce){.hello .ch{animation:none;opacity:1;transform:none;filter:none}}
-  .scroll-hint{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2;
-       font-size:20px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35);animation:bob 1.8s ease-in-out infinite}
-  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+  /* Hero : 프레임형 */
+  .hero{padding:0;position:relative;height:100vh;height:100svh;min-height:600px;background:#fff;overflow:hidden}
+  .frame-date{position:absolute;left:0;right:0;top:calc(22px + env(safe-area-inset-top));text-align:center;
+       font-family:var(--serif);font-size:14px;letter-spacing:.12em;color:#2b2b2b}
+  .hero-img{position:absolute;left:34px;right:34px;top:64px;bottom:72px;width:calc(100% - 68px);height:calc(100% - 136px);
+       object-fit:cover;object-position:center 30%;display:block;background:#eee}
+  .hero.bw .hero-img{filter:grayscale(1) contrast(1.05)}
+  .side{position:absolute;top:50%;font-family:var(--serif);font-size:11px;letter-spacing:.32em;color:#2b2b2b;white-space:nowrap}
+  .side.l{left:17px;transform:translate(-50%,-50%) rotate(-90deg)}
+  .side.r{right:17px;transform:translate(50%,-50%) rotate(90deg)}
+  .frame-names{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;
+       font-family:var(--serif);font-size:15px;letter-spacing:.1em;color:#2b2b2b}
+  .frame-names span{font-size:11px;margin:0 8px;vertical-align:.1em}
 
   /* 이름 · 날짜 · 장소 (스크롤 후) */
   .intro{padding:64px 28px 56px}
@@ -136,9 +135,11 @@
 
   <!-- 1. 메인 -->
   <section class="hero">
+    <p class="frame-date">2027.03.07. SUN 12:40</p>
     <img class="hero-img" id="heroImg" alt="">
-    <h1 class="hello" id="hello" aria-label="Happy Wedding">Happy Wedding</h1>
-    <span class="scroll-hint" aria-hidden="true">⌄</span>
+    <p class="side l">TO LOVE &amp; TO CHERISH</p>
+    <p class="side r">WEDDING INVITATION</p>
+    <p class="frame-names">최문혁<span>♥</span>주수현</p>
   </section>
 
   <section class="intro fade">
@@ -285,12 +286,6 @@ async function copy(text,msg){
 // 이미지 없을 때 빈 배경으로 표시
 function safeImg(img,src){ img.src=src; img.onerror=()=>{ img.onerror=null; img.src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="; }; }
 
-// Hero : Happy Wedding 한 글자씩
-(function(){
-  const el=$("hello"), txt=el.textContent; let i=0;
-  el.innerHTML=[...txt].map(c=> c===" " ? '<span class="sp"></span>'
-    : `<span class="ch" aria-hidden="true" style="animation-delay:${(0.35 + 0.13*(i++)).toFixed(2)}s">${c}</span>`).join("");
-})();
 safeImg($("heroImg"), CONFIG.mainPhoto);
 $("heroDate").style.display = "none";
 $("heroNames").innerHTML = `${CONFIG.groom.name}<span>♥</span>${CONFIG.bride.name}`;
