@@ -34,19 +34,19 @@
 
   /* Hero : 프레임형 */
   .hero{padding:0;position:relative;height:100vh;height:100svh;min-height:600px;background:#fff;overflow:hidden}
-  .frame-date{position:absolute;left:0;right:0;top:calc(22px + env(safe-area-inset-top));text-align:center;
-       font-family:var(--serif);font-size:14px;letter-spacing:.12em;color:#2b2b2b}
-  .hero-img{position:absolute;left:34px;right:34px;top:34px;bottom:72px;width:calc(100% - 68px);height:calc(100% - 106px);
+  .frame-date{position:absolute;left:0;right:0;top:calc(19px + env(safe-area-inset-top));margin:0;text-align:center;
+       font-family:var(--serif);font-size:12px;letter-spacing:.3em;color:#2b2b2b}
+  .hero-img{position:absolute;left:34px;right:34px;top:52px;bottom:72px;width:calc(100% - 68px);height:calc(100% - 124px);
        object-fit:cover;object-position:center 30%;display:block;background:#eee}
   .hero.bw .hero-img{filter:grayscale(1) contrast(1.05)}
-  .hello{position:absolute;left:34px;right:34px;top:calc(34px + 6%);z-index:2;margin:0;white-space:nowrap;
+  .hello{position:absolute;left:34px;right:34px;top:calc(52px + 6%);z-index:2;margin:0;white-space:nowrap;
        font-family:'Hurricane',cursive;font-weight:400;font-size:clamp(60px,19vw,90px);line-height:1.05;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.18)}
   .hello span{display:block;width:fit-content;padding:.3em .2em .4em;margin:-.3em 0 -.4em;
        -webkit-mask-image:linear-gradient(90deg,#000 47%,transparent 53%);mask-image:linear-gradient(90deg,#000 47%,transparent 53%);
        -webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
        -webkit-mask-position:100% 0;mask-position:100% 0;animation:pen 1.4s .4s cubic-bezier(.45,.05,.55,.95) forwards}
-  .hello .w1{margin-left:5%}
-  .hello .w2{margin-left:auto;margin-right:5%;animation-duration:1.7s;animation-delay:1.75s}
+  .hello .w1{margin-left:2%}
+  .hello .w2{margin-left:auto;margin-right:0;animation-duration:1.7s;animation-delay:1.75s}
   @keyframes pen{to{-webkit-mask-position:0 0;mask-position:0 0}}
   @media (prefers-reduced-motion:reduce){.hello span{animation:none;-webkit-mask-image:none;mask-image:none}}
   .side{position:absolute;top:50%;font-family:var(--serif);font-size:11px;letter-spacing:.32em;color:#2b2b2b;white-space:nowrap}
@@ -56,12 +56,23 @@
        font-family:var(--serif);font-size:15px;letter-spacing:.1em;color:#2b2b2b}
   .frame-names span{font-size:11px;margin:0 8px;vertical-align:.1em}
 
-  /* 이름 · 날짜 · 장소 (스크롤 후) */
-  .intro{padding:64px 28px 56px}
-  .hero-date{font-family:var(--serif);letter-spacing:.2em;font-size:13px;color:var(--sub)}
-  .hero-names{font-family:var(--serif);font-size:26px;margin:0 0 12px;letter-spacing:.08em;font-weight:400}
-  .hero-names span{color:var(--accent);font-size:18px;margin:0 10px;vertical-align:middle}
-  .hero-place{font-size:14px;color:var(--sub);line-height:1.9}
+  /* 신랑 · 신부 소개 (스크롤 후) */
+  .intro{padding:64px 20px 60px;text-align:center}
+  .big-date{position:relative;display:inline-block;width:110px;height:84px;font-family:var(--serif);color:var(--accent);line-height:1}
+  .big-date .m{position:absolute;left:14px;top:0;font-size:40px}
+  .big-date .d{position:absolute;right:8px;bottom:0;font-size:40px}
+  .big-date i{position:absolute;left:50%;top:6px;width:1.5px;height:78px;background:var(--accent);transform:translateX(-50%) rotate(28deg)}
+  .hwd{font-family:var(--serif);font-size:19px;color:var(--accent);letter-spacing:.04em;margin:18px 0 34px}
+  .couple{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;text-align:left}
+  .couple .pic{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#e9e3dc}
+  .couple .who{text-align:center;margin:18px 0 22px;position:relative}
+  .couple .who small{display:block;font-size:12px;color:var(--sub)}
+  .couple .who p{font-family:var(--serif);font-size:15px;margin-top:4px}
+  .couple .who p b{font-size:21px;font-weight:700;margin-left:4px}
+  .couple .hrt{position:absolute;right:-7px;top:62%;transform:translate(50%,-50%);color:#e29a8f;font-size:18px}
+  .prof{display:grid;grid-template-columns:44px 1fr;row-gap:12px;font-size:13.5px;padding-left:6px}
+  .prof dt{font-family:var(--serif);color:var(--accent)}
+  .prof dd{color:var(--ink)}
 
   /* Greeting */ 
   .greeting p{font-family:var(--serif);font-size:15px;line-height:2.2;white-space:pre-line}
@@ -145,6 +156,7 @@
 
   <!-- 1. 메인 -->
   <section class="hero">
+    <p class="frame-date">2027.03.07. SUN 12:40</p>
     <img class="hero-img" id="heroImg" alt="">
     <h1 class="hello" id="hello" aria-label="Happy Wedding"><span class="w1">Happy</span><span class="w2">Wedding</span></h1>
     <p class="side l">TO LOVE &amp; TO CHERISH</p>
@@ -153,9 +165,9 @@
   </section>
 
   <section class="intro fade">
-    <p class="hero-date" id="heroDate"></p>
-    <h2 class="hero-names" id="heroNames"></h2>
-    <p class="hero-place" id="heroPlace"></p>
+    <div class="big-date" id="bigDate"></div>
+    <p class="hwd">Happy Wedding Day</p>
+    <div class="couple" id="couple"></div>
   </section>
 
   <div class="divider"></div>
@@ -276,6 +288,12 @@ const CONFIG = {
     ]
   },
 
+  // 신랑·신부 소개 (스크롤하면 나오는 부분)
+  profile: {
+    groom: { photo: "images/moon_1.jpg", birth: "0000/00/00", mbti: "○○○○", job: "○○○○", personality: "○○○○", nickname: "○○" },
+    bride: { photo: "images/soo_1.jpg",  birth: "0000/00/00", mbti: "○○○○", job: "○○○○", personality: "○○○○", nickname: "○○" }
+  },
+
   mainPhoto: "images/main.jpg",
     gallery: ["images/01.jpg","images/02.jpg","images/03.jpg","images/04.jpg","images/05.jpg","images/06.jpg","images/07.jpg","images/08.jpg","images/09.jpg","images/10.jpg","images/11.jpg","images/12.jpg","images/13.jpg","images/14.jpg"]
 };
@@ -297,9 +315,20 @@ async function copy(text,msg){
 function safeImg(img,src){ img.src=src; img.onerror=()=>{ img.onerror=null; img.src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="; }; }
 
 safeImg($("heroImg"), CONFIG.mainPhoto);
-$("heroDate").style.display = "none";
-$("heroNames").innerHTML = `${CONFIG.groom.name}<span>♥</span>${CONFIG.bride.name}`;
-$("heroPlace").innerHTML = `${W.getFullYear()}. ${pad(W.getMonth()+1)}. ${pad(W.getDate())}. ${pad(W.getHours())}:${pad(W.getMinutes())}<br>${CONFIG.venue.name}`;
+// 신랑 · 신부 소개
+$("bigDate").innerHTML=`<span class="m">${W.getMonth()+1}</span><i></i><span class="d">${W.getDate()}</span>`;
+(function(){
+  const rel=s=>`${s.father} · ${s.mother}의 ${s.order}`;
+  const rows=(s,pf)=>[["이름",s.name],["생일",pf.birth],["MBTI",pf.mbti],["직업",pf.job],["성격",pf.personality],["별명",pf.nickname]]
+    .filter(([,v])=>v).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("");
+  const col=(s,pf,role)=>`<div>
+      <img class="pic" data-src="${pf.photo}" alt="${role} ${s.name}">
+      <div class="who"><small>${rel(s)}</small><p>${role}<b>${s.name}</b></p>${role==="신랑"?'<span class="hrt" aria-hidden="true">♥</span>':""}</div>
+      <dl class="prof">${rows(s,pf)}</dl></div>`;
+  $("couple").innerHTML=col(CONFIG.groom,CONFIG.profile.groom,"신랑")+col(CONFIG.bride,CONFIG.profile.bride,"신부")
+;
+  document.querySelectorAll("#couple .pic").forEach(img=>safeImg(img,img.dataset.src));
+})();
 document.title = `${CONFIG.groom.name} ♥ ${CONFIG.bride.name} 결혼합니다`;
 
 // Greeting
