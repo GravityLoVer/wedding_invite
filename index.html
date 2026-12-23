@@ -14,7 +14,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Great+Vibes&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
   :root{
@@ -32,19 +32,27 @@
   h2{font-family:var(--serif);font-weight:400;font-size:21px;margin-bottom:32px}
   .divider{width:1px;height:40px;background:var(--line);margin:0 auto}
 
-  /* Hero : 첫 화면을 사진으로 꽉 채움 */
+  /* Hero : 첫 화면은 사진 + Happy Wedding */
   .hero{padding:0;position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
   .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;background:linear-gradient(160deg,#e8ddd3,#cdb9aa)}
-  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;
-       background:linear-gradient(to bottom,rgba(251,249,246,0) 0%,rgba(251,249,246,.85) 55%,var(--bg) 100%)}
-  .hero-text{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 28px calc(48px + env(safe-area-inset-bottom))}
-  .hero-date{font-family:var(--serif);letter-spacing:.2em;font-size:13px;color:var(--sub)}
-  .hero-names{font-family:var(--serif);font-size:26px;margin:0 0 10px;letter-spacing:.08em}
-  .hero-names span{color:var(--accent);font-size:18px;margin:0 10px;vertical-align:middle}
-  .hero-place{font-size:14px;color:var(--sub)}
-  .scroll-hint{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1;
-       font-size:18px;color:var(--sub);animation:bob 1.8s ease-in-out infinite}
+  .hello{position:absolute;left:0;right:0;top:12%;z-index:2;text-align:center;margin:0;
+       font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(42px,12.5vw,60px);line-height:1;color:#2b3a52;
+       text-shadow:0 0 12px rgba(255,255,255,.55);white-space:nowrap}
+  .hello .ch{display:inline-block;opacity:0;transform:translateY(6px);filter:blur(4px);
+       animation:write .55s ease-out forwards}
+  .hello .sp{display:inline-block;width:.28em}
+  @keyframes write{to{opacity:1;transform:none;filter:blur(0)}}
+  @media (prefers-reduced-motion:reduce){.hello .ch{animation:none;opacity:1;transform:none;filter:none}}
+  .scroll-hint{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2;
+       font-size:20px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35);animation:bob 1.8s ease-in-out infinite}
   @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+
+  /* 이름 · 날짜 · 장소 (스크롤 후) */
+  .intro{padding:64px 28px 56px}
+  .hero-date{font-family:var(--serif);letter-spacing:.2em;font-size:13px;color:var(--sub)}
+  .hero-names{font-family:var(--serif);font-size:26px;margin:0 0 12px;letter-spacing:.08em;font-weight:400}
+  .hero-names span{color:var(--accent);font-size:18px;margin:0 10px;vertical-align:middle}
+  .hero-place{font-size:14px;color:var(--sub);line-height:1.9}
 
   /* Greeting */ 
   .greeting p{font-family:var(--serif);font-size:15px;line-height:2.2;white-space:pre-line}
@@ -129,12 +137,14 @@
   <!-- 1. 메인 -->
   <section class="hero">
     <img class="hero-img" id="heroImg" alt="">
-    <div class="hero-text">
-      <p class="hero-date" id="heroDate"></p>
-      <h1 class="hero-names" id="heroNames"></h1>
-      <p class="hero-place" id="heroPlace"></p>
-    </div>
+    <h1 class="hello" id="hello" aria-label="Happy Wedding">Happy Wedding</h1>
     <span class="scroll-hint" aria-hidden="true">⌄</span>
+  </section>
+
+  <section class="intro fade">
+    <p class="hero-date" id="heroDate"></p>
+    <h2 class="hero-names" id="heroNames"></h2>
+    <p class="hero-place" id="heroPlace"></p>
   </section>
 
   <div class="divider"></div>
@@ -275,7 +285,12 @@ async function copy(text,msg){
 // 이미지 없을 때 빈 배경으로 표시
 function safeImg(img,src){ img.src=src; img.onerror=()=>{ img.onerror=null; img.src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="; }; }
 
-// Hero
+// Hero : Happy Wedding 한 글자씩
+(function(){
+  const el=$("hello"), txt=el.textContent; let i=0;
+  el.innerHTML=[...txt].map(c=> c===" " ? '<span class="sp"></span>'
+    : `<span class="ch" aria-hidden="true" style="animation-delay:${(0.35 + 0.13*(i++)).toFixed(2)}s">${c}</span>`).join("");
+})();
 safeImg($("heroImg"), CONFIG.mainPhoto);
 $("heroDate").style.display = "none";
 $("heroNames").innerHTML = `${CONFIG.groom.name}<span>♥</span>${CONFIG.bride.name}`;
