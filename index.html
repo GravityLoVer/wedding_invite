@@ -24,7 +24,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:#efebe6;color:var(--ink);font-family:var(--sans);font-weight:300;
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;
        -webkit-font-smoothing:antialiased;line-height:1.8;word-break:keep-all}
   .wrap{max-width:430px;margin:0 auto;background:var(--bg);min-height:100vh;overflow:hidden}
   section{padding:72px 28px;text-align:center}
@@ -33,7 +33,7 @@
   .divider{width:1px;height:40px;background:var(--line);margin:0 auto}
 
   /* Hero : 프레임형 */
-  .hero{padding:0;position:relative;height:100vh;height:100svh;min-height:600px;background:#fff;overflow:hidden}
+  .hero{padding:0;position:relative;height:100vh;height:100svh;min-height:600px;background:var(--bg);overflow:hidden}
   .frame-date{position:absolute;left:0;right:0;top:calc(19px + env(safe-area-inset-top));margin:0;text-align:center;
        font-family:var(--serif);font-size:12px;letter-spacing:.3em;color:#2b2b2b}
   .hero-img{position:absolute;left:34px;right:34px;top:52px;bottom:72px;width:calc(100% - 68px);height:calc(100% - 124px);
@@ -57,12 +57,16 @@
   .frame-names span{font-size:11px;margin:0 8px;vertical-align:.1em}
 
   /* 신랑 · 신부 소개 (스크롤 후) */
-  .intro{padding:64px 20px 60px;text-align:center}
+  .intro{padding:20px 20px 60px;text-align:center}
   .big-date{position:relative;display:inline-block;width:110px;height:84px;font-family:var(--serif);color:var(--accent);line-height:1}
   .big-date .m{position:absolute;left:14px;top:0;font-size:40px}
   .big-date .d{position:absolute;right:8px;bottom:0;font-size:40px}
   .big-date i{position:absolute;left:50%;top:6px;width:1.5px;height:78px;background:var(--accent);transform:translateX(-50%) rotate(28deg)}
   .hwd{font-family:var(--serif);font-size:19px;color:var(--accent);letter-spacing:.04em;margin:18px 0 34px}
+  .together{margin:10px 0 40px;font-family:var(--serif)}
+  .tg-label{font-size:15px;color:var(--accent);letter-spacing:.08em;margin-bottom:8px}
+  .tg-time{font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .tg-time b{font-weight:400;font-size:inherit}
   .couple{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;text-align:left}
   .couple .pic{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#e9e3dc}
   .couple .who{text-align:center;margin:18px 0 22px;position:relative}
@@ -80,6 +84,9 @@
   .parents b{font-weight:500}
   .parents small{color:var(--sub);font-size:13px;margin:0 4px}
   .contact-btn{margin-top:28px}
+  .when-where{margin:0 auto 30px;font-family:var(--serif);font-size:16px;line-height:2}
+  .when-where small{display:block;font-size:14px;color:var(--sub)}
+  .day-hwd{margin:0 0 10px !important;font-size:22px !important}
 
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);
        background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:13px;padding:11px 20px;
@@ -164,11 +171,6 @@
     <p class="frame-names">최문혁<span>♥</span>주수현</p>
   </section>
 
-  <section class="intro fade">
-    <div class="big-date" id="bigDate"></div>
-    <p class="hwd">Happy Wedding Day</p>
-    <div class="couple" id="couple"></div>
-  </section>
 
   <div class="divider"></div>
 
@@ -177,13 +179,21 @@
     <p class="label">INVITATION</p>
     <h2>소중한 분들을 초대합니다</h2>
     <p id="greetingText"></p>
-    <div class="parents" id="parents"></div>
+  </section>
+
+  <!-- 2-1. 신랑 · 신부 소개 -->
+  <section class="intro fade">
+    <div class="together">
+      <p class="tg-label">함께한 시간</p>
+      <p class="tg-time" id="together"></p>
+    </div>
+    <div class="couple" id="couple"></div>
   </section>
 
   <!-- 3. 날짜 -->
-  <section class="fade" style="background:var(--accent-soft)">
-    <p class="label">WEDDING DAY</p>
-    <h2 id="dateLong"></h2>
+  <section class="fade">
+    <p class="hwd day-hwd">Happy Wedding Day</p>
+    <div class="when-where" id="whenWhere"></div>
     <div class="calendar">
       <p class="cal-title" id="calTitle"></p>
       <div class="cal-grid" id="calGrid"></div>
@@ -217,7 +227,7 @@
   </section>
 
   <!-- 6. 마음 전하실 곳 -->
-  <section class="fade" style="background:var(--accent-soft)">
+  <section class="fade">
     <p class="label">ACCOUNT</p>
     <h2>마음 전하실 곳</h2>
     <p style="font-size:13px;color:var(--sub);margin:-18px 0 26px">참석이 어려우신 분들을 위해 적어두었습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
@@ -253,9 +263,11 @@ const CONFIG = {
   bride: { name: "주수현", father: "주광일", mother: "조춘미", order: "장녀", phone: "010-2940-4011" },
 
   date: "2027-03-07T12:40:00",
+  metDate: "2019-11-12T00:00:00",   // 처음 만난 날
 
   venue: {
     name: "라마다 서울 신도림 호텔",
+    hall: "14F 하늘정원홀",
     address: "서울 구로구 경인로 624",
     searchKeyword: "라마다 서울 신도림",
     lat: 37.0000, lng: 126.0000   // 구글지도에서 호텔 꾹 눌러서 나온 값으로 교체
@@ -315,8 +327,22 @@ async function copy(text,msg){
 function safeImg(img,src){ img.src=src; img.onerror=()=>{ img.onerror=null; img.src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="; }; }
 
 safeImg($("heroImg"), CONFIG.mainPhoto);
+// 함께한 시간
+(function(){
+  const M=new Date(CONFIG.metDate), p2=n=>String(n).padStart(2,"0");
+  function upd(){
+    const n=new Date(), day=86400000;
+    let y=n.getFullYear()-M.getFullYear(), mo=n.getMonth()-M.getMonth(), d=n.getDate()-M.getDate();
+    let t=(n-new Date(n.getFullYear(),n.getMonth(),n.getDate()))-(M-new Date(M.getFullYear(),M.getMonth(),M.getDate()));
+    if(t<0){t+=day;d--;}
+    if(d<0){mo--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate();}
+    if(mo<0){y--;mo+=12;}
+    const h=Math.floor(t/3600000), mi=Math.floor(t%3600000/60000), se=Math.floor(t%60000/1000);
+    $("together").innerHTML=`<b>${y}</b>년 <b>${mo}</b>개월 <b>${d}</b>일 ${p2(h)}시간 ${p2(mi)}분 ${p2(se)}초`;
+  }
+  upd(); setInterval(upd,1000);
+})();
 // 신랑 · 신부 소개
-$("bigDate").innerHTML=`<span class="m">${W.getMonth()+1}</span><i></i><span class="d">${W.getDate()}</span>`;
 (function(){
   const rel=s=>`${s.father} · ${s.mother}의 ${s.order}`;
   const rows=(s,pf)=>[["이름",s.name],["생일",pf.birth],["MBTI",pf.mbti],["직업",pf.job],["성격",pf.personality],["별명",pf.nickname]]
@@ -333,15 +359,10 @@ document.title = `${CONFIG.groom.name} ♥ ${CONFIG.bride.name} 결혼합니다`
 
 // Greeting
 $("greetingText").textContent = CONFIG.greeting;
-const p = (s,role) => `<b>${s.father}</b> · <b>${s.mother}</b><small>의 ${s.order}</small> ${s.name}`;
-$("parents").innerHTML = `${p(CONFIG.groom)}<br>${p(CONFIG.bride)}
-  <div class="contact-btn">
-    <a class="btn" href="tel:${CONFIG.groom.phone}">📞 신랑에게 연락</a>
-    <a class="btn" href="tel:${CONFIG.bride.phone}">📞 신부에게 연락</a>
-  </div>`;
+$("whenWhere").innerHTML = `${W.getFullYear()}년 ${W.getMonth()+1}월 ${W.getDate()}일 ${DOW[W.getDay()]}요일 ${W.getHours()<12?"오전":(W.getHours()===12?"낮":"오후")} ${W.getHours()%12||12}시${W.getMinutes()?` ${W.getMinutes()}분`:""}
+  <small>${CONFIG.venue.name} ${CONFIG.venue.hall}</small>`;
 
 // Calendar
-$("dateLong").textContent = `${String(W.getFullYear()).slice(2)}년 ${W.getMonth()+1}월 ${W.getDate()}일 ${DOW[W.getDay()]}요일 ${W.getHours()}시${W.getMinutes()}분`;
 $("calTitle").textContent = `${W.getFullYear()}. ${W.getMonth()+1}`;
 (function(){
   const g=$("calGrid"); let h="";
