@@ -43,6 +43,7 @@
   .p-date{position:absolute;left:24px;top:calc(26px + env(safe-area-inset-top));margin:0;
        font-family:'Playfair Display',serif;font-style:italic;font-size:30px;letter-spacing:-.01em;color:#33402f}
   .marry span{display:inline-block}
+  .marry .bl{display:inline-block;width:0;height:0;vertical-align:baseline}
   .marry{margin:0;font-family:'Anton',sans-serif;font-weight:400;line-height:.84;text-align:center;white-space:nowrap;letter-spacing:.01em;
        color:#2f3a2c;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-repeat:no-repeat}
   .p-photo{flex:1;background-repeat:no-repeat;background-color:#cfc9bf;position:relative}
@@ -157,7 +158,7 @@
   <section class="hero">
     <p class="p-date">27.03.07 Sunday</p>
     <div class="poster" id="poster">
-      <h1 class="marry" id="marry"><span>MARRY</span></h1>
+      <h1 class="marry" id="marry"><span>MARRY</span><i class="bl" aria-hidden="true"></i></h1>
       <div class="p-photo" id="pPhoto" role="img" aria-label="최문혁 주수현 웨딩 사진">
         <p class="p-names">MOONHYUK<br>SOOHYUN</p>
       </div>
@@ -323,6 +324,10 @@ function safeImg(img,src){ img.src=src; img.onerror=()=>{ img.onerror=null; img.
   function fit(){
     // MARRY 글자를 포스터 폭에 꽉 맞춤
     T.style.fontSize="100px"; const w=T.firstElementChild.getBoundingClientRect().width; T.style.fontSize=(100*P.clientWidth/w*0.995)+"px";
+    // MARRY 글자 바닥(베이스라인)에 사진이 딱 붙게 틈 제거
+    F.style.marginTop="0px";
+    const base=T.querySelector(".bl").getBoundingClientRect().top - T.getBoundingClientRect().top;
+    F.style.marginTop=(-(T.offsetHeight-base)-1)+"px";
     if(!img.naturalWidth) return;
     // CROP_TOP : 사진 위쪽을 얼마나 잘라낼지 (MARRY 글자가 문 위에 오게)
     // HEAD_TOP : 사진에서 신랑 머리 꼭대기 위치(사진 높이 대비 비율)
