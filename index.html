@@ -14,11 +14,11 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Anton&family=Oswald:wght@300;400&family=Playfair+Display:ital@1&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Hurricane&family=Oswald:wght@300;400&family=Playfair+Display:ital@1&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
   :root{
-    --bg:#ffffff; --paper:#ffffff; --ink:#3d3a36; --sub:#8a847c;
+    --bg:#fbf9f6; --paper:#ffffff; --ink:#3d3a36; --sub:#8a847c;
     --line:#ece7e0; --accent:#b98b73; --accent-soft:#f4ebe5;
     --serif:'Gowun Batang', serif; --sans:'Noto Sans KR', sans-serif;
   }
@@ -32,21 +32,27 @@
   h2{font-family:var(--serif);font-weight:400;font-size:21px;margin-bottom:32px}
   .divider{width:1px;height:40px;background:var(--line);margin:0 auto}
 
-  /* Hero : 매거진 포스터형 */
-  .hero{padding:0;position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;
-       background-color:#ffffff;
-       background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  .poster{position:absolute;left:22px;right:22px;top:calc(76px + env(safe-area-inset-top));bottom:calc(26px + env(safe-area-inset-bottom));
-       display:flex;flex-direction:column}
-  .p-date{position:absolute;left:24px;top:calc(26px + env(safe-area-inset-top));margin:0;
-       font-family:'Playfair Display',serif;font-style:italic;font-size:30px;letter-spacing:-.01em;color:#33402f}
-  .marry span{display:inline-block}
-  .marry .bl{display:inline-block;width:0;height:0;vertical-align:baseline}
-  .marry{margin:0;font-family:'Anton',sans-serif;font-weight:400;line-height:.84;text-align:center;white-space:nowrap;letter-spacing:.01em;
-       color:#2f3a2c;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-repeat:no-repeat}
-  .p-photo{flex:1;background-repeat:no-repeat;background-color:#cfc9bf;position:relative}
-  .p-names{position:absolute;left:18px;bottom:22px;margin:0;font-family:'Oswald',sans-serif;font-weight:300;font-size:40px;
-       line-height:1.02;letter-spacing:.02em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+  /* Hero : 남색 문 풀스크린 */
+  .hero{padding:0;position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#1a242e}
+  /* 문을 위로 늘린 사진(main_door.jpg)을 화면 전체에 꽉 채움 */
+  .door-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;display:block}
+  .p-date{position:absolute;left:24px;top:calc(26px + env(safe-area-inset-top));margin:0;z-index:2;
+       font-family:'Playfair Display',serif;font-style:italic;font-size:30px;letter-spacing:-.01em;color:#f3efe6}
+  .wd{position:absolute;left:0;right:0;top:calc(78px + env(safe-area-inset-top));margin:0;z-index:2;text-align:center;white-space:nowrap;
+       font-family:'Hurricane',cursive;font-weight:400;font-size:clamp(58px,18.5vw,86px);line-height:1.1;color:#f3efe6;
+       padding:.15em .3em .3em;
+       -webkit-mask-image:linear-gradient(90deg,#000 47%,transparent 53%);mask-image:linear-gradient(90deg,#000 47%,transparent 53%);
+       -webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+       -webkit-mask-position:100% 0;mask-position:100% 0;animation:pen 2.6s .4s cubic-bezier(.45,.05,.55,.95) forwards}
+  .hero-sub{position:absolute;left:0;right:0;top:calc(78px + env(safe-area-inset-top) + clamp(58px,18.5vw,86px)*1.25);margin:0;z-index:2;text-align:center;
+       font-family:var(--serif);font-size:15px;letter-spacing:.12em;color:#f3efe6;opacity:0;animation:fadein .8s 2.6s forwards}
+  .hero-names2{position:absolute;left:0;right:0;bottom:calc(46px + env(safe-area-inset-bottom));margin:0;z-index:2;text-align:center;
+       font-family:var(--serif);font-size:20px;letter-spacing:.12em;color:#f3efe6;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+  @keyframes fadein{to{opacity:1}}
+  @keyframes pen{to{-webkit-mask-position:0 0;mask-position:0 0}}
+  @media (prefers-reduced-motion:reduce){.wd{animation:none;-webkit-mask-image:none;mask-image:none}}
+  .p-names{position:absolute;left:24px;bottom:calc(28px + env(safe-area-inset-bottom));margin:0;z-index:2;font-family:'Oswald',sans-serif;font-weight:300;
+       font-size:40px;line-height:1.02;letter-spacing:.02em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.25)}
 
   /* 신랑 · 신부 소개 (스크롤 후) */
   .intro{padding:20px 20px 60px;text-align:center}
@@ -154,13 +160,10 @@
 
   <!-- 1. 메인 -->
   <section class="hero">
-    <p class="p-date">27.03.07 Sunday</p>
-    <div class="poster" id="poster">
-      <h1 class="marry" id="marry"><span>MARRY</span><i class="bl" aria-hidden="true"></i></h1>
-      <div class="p-photo" id="pPhoto" role="img" aria-label="최문혁 주수현 웨딩 사진">
-        <p class="p-names">MUNNHYEOK<br>SUHYEON</p>
-      </div>
-    </div>
+    <img class="door-img" id="heroImg" alt="최문혁 주수현 웨딩 사진">
+    <h1 class="wd">Wedding Day</h1>
+    <p class="hero-sub">27.03.07 일요일</p>
+    <p class="hero-names2">문혁 · 수현</p>
   </section>
 
 
@@ -316,38 +319,8 @@ async function copy(text,msg){
 // 이미지 없을 때 빈 배경으로 표시
 function safeImg(img,src){ img.src=src; img.onerror=()=>{ img.onerror=null; img.src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="; }; }
 
-// 포스터 : MARRY 글자 속까지 사진이 이어지게
-(function(){
-  const img=new Image(), P=$("poster"), T=$("marry"), F=$("pPhoto");
-  function fit(){
-    // MARRY 글자를 포스터 폭에 꽉 맞춤
-    T.style.fontSize="100px"; const w=T.firstElementChild.getBoundingClientRect().width; T.style.fontSize=(100*P.clientWidth/w*0.995)+"px";
-    // MARRY 글자 바닥(베이스라인)에 사진이 딱 붙게 틈 제거
-    F.style.marginTop="0px";
-    const base=T.querySelector(".bl").getBoundingClientRect().top - T.getBoundingClientRect().top;
-    F.style.marginTop=(-(T.offsetHeight-base)-1)+"px";
-    if(!img.naturalWidth) return;
-    // CROP_TOP : 사진 위쪽을 얼마나 잘라낼지 (MARRY 글자가 문 위에 오게)
-    // HEAD_TOP : 사진에서 신랑 머리 꼭대기 위치(사진 높이 대비 비율)
-    // HEAD_GAP : MARRY 글자 아래와 머리 사이 최소 여백(px)
-    const CROP_TOP=0.27, HEAD_TOP=0.34, HEAD_GAP=18;
-    const nw=img.naturalWidth, nh0=img.naturalHeight, W=P.clientWidth, H=P.clientHeight, LB=F.offsetTop;
-    let r=Math.max(W/nw,H/(nh0*(1-CROP_TOP))), oy=-nh0*CROP_TOP*r;
-    // 머리가 글자 줄에 걸리면 사진을 아래로 내림
-    oy=Math.max(oy, LB+HEAD_GAP-nh0*HEAD_TOP*r);
-    // 내린 만큼 아래가 비면 살짝 키워서 채움
-    if(oy+nh0*r<H){ r=(H-(LB+HEAD_GAP))/(nh0*(1-HEAD_TOP)); oy=LB+HEAD_GAP-nh0*HEAD_TOP*r; r=Math.max(r,W/nw); }
-    const sw=nw*r, sh=nh0*r, ox=(W-sw)/2;
-    [T,F].forEach(el=>{ el.style.backgroundImage=`url("${img.src}")`; el.style.backgroundSize=`${sw}px ${sh}px`;
-      el.style.backgroundPosition=`${ox}px ${oy-el.offsetTop}px`; });
-    // 글자 윗부분이 흰 벽이라 흐려 보이지 않게 위쪽만 네이비로 살짝 덮음
-    T.style.backgroundImage=`linear-gradient(to bottom,rgba(33,45,64,.92),rgba(33,45,64,.55) 55%,rgba(33,45,64,0)),url("${img.src}")`;
-    T.style.backgroundSize=`100% 100%, ${sw}px ${sh}px`;
-    T.style.backgroundPosition=`0 0, ${ox}px ${oy-T.offsetTop}px`;
-  }
-  img.onload=fit; img.src=CONFIG.mainPhoto;
-  addEventListener("resize",fit); if(document.fonts) document.fonts.ready.then(fit); fit();
-})();
+safeImg($("heroImg"), "images/main_door.jpg");
+
 // 함께한 시간
 (function(){
   const M=new Date(CONFIG.metDate), p2=n=>String(n).padStart(2,"0");
