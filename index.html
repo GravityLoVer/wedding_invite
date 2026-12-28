@@ -159,7 +159,7 @@
     <div class="poster" id="poster">
       <h1 class="marry" id="marry"><span>MARRY</span></h1>
       <div class="p-photo" id="pPhoto" role="img" aria-label="최문혁 주수현 웨딩 사진">
-        <p class="p-names">MUNHYEOK<br>SUHYEON</p>
+        <p class="p-names">MOONHYUK<br>SOOHYUN</p>
       </div>
     </div>
   </section>
@@ -324,12 +324,23 @@ function safeImg(img,src){ img.src=src; img.onerror=()=>{ img.onerror=null; img.
     // MARRY 글자를 포스터 폭에 꽉 맞춤
     T.style.fontSize="100px"; const w=T.firstElementChild.getBoundingClientRect().width; T.style.fontSize=(100*P.clientWidth/w*0.995)+"px";
     if(!img.naturalWidth) return;
-    // CROP_TOP: 사진 위쪽을 얼마나 잘라낼지 (0.27 = 위 27%를 잘라 MARRY 글자가 문 위에 오게)
-    const CROP_TOP=0.27, nw=img.naturalWidth, nh=img.naturalHeight*(1-CROP_TOP);
-    const W=P.clientWidth, H=P.clientHeight, r=Math.max(W/nw,H/nh);
-    const sw=nw*r, sh=img.naturalHeight*r, ox=(W-sw)/2, oy=-img.naturalHeight*CROP_TOP*r;
+    // CROP_TOP : 사진 위쪽을 얼마나 잘라낼지 (MARRY 글자가 문 위에 오게)
+    // HEAD_TOP : 사진에서 신랑 머리 꼭대기 위치(사진 높이 대비 비율)
+    // HEAD_GAP : MARRY 글자 아래와 머리 사이 최소 여백(px)
+    const CROP_TOP=0.27, HEAD_TOP=0.34, HEAD_GAP=18;
+    const nw=img.naturalWidth, nh0=img.naturalHeight, W=P.clientWidth, H=P.clientHeight, LB=F.offsetTop;
+    let r=Math.max(W/nw,H/(nh0*(1-CROP_TOP))), oy=-nh0*CROP_TOP*r;
+    // 머리가 글자 줄에 걸리면 사진을 아래로 내림
+    oy=Math.max(oy, LB+HEAD_GAP-nh0*HEAD_TOP*r);
+    // 내린 만큼 아래가 비면 살짝 키워서 채움
+    if(oy+nh0*r<H){ r=(H-(LB+HEAD_GAP))/(nh0*(1-HEAD_TOP)); oy=LB+HEAD_GAP-nh0*HEAD_TOP*r; r=Math.max(r,W/nw); }
+    const sw=nw*r, sh=nh0*r, ox=(W-sw)/2;
     [T,F].forEach(el=>{ el.style.backgroundImage=`url("${img.src}")`; el.style.backgroundSize=`${sw}px ${sh}px`;
       el.style.backgroundPosition=`${ox}px ${oy-el.offsetTop}px`; });
+    // 글자 윗부분이 흰 벽이라 흐려 보이지 않게 위쪽만 네이비로 살짝 덮음
+    T.style.backgroundImage=`linear-gradient(to bottom,rgba(33,45,64,.92),rgba(33,45,64,.55) 55%,rgba(33,45,64,0)),url("${img.src}")`;
+    T.style.backgroundSize=`100% 100%, ${sw}px ${sh}px`;
+    T.style.backgroundPosition=`0 0, ${ox}px ${oy-T.offsetTop}px`;
   }
   img.onload=fit; img.src=CONFIG.mainPhoto;
   addEventListener("resize",fit); if(document.fonts) document.fonts.ready.then(fit); fit();
