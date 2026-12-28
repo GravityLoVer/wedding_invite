@@ -14,7 +14,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Hurricane&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Anton&family=Oswald:wght@300;400&family=Playfair+Display:ital@1&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
   :root{
@@ -32,29 +32,22 @@
   h2{font-family:var(--serif);font-weight:400;font-size:21px;margin-bottom:32px}
   .divider{width:1px;height:40px;background:var(--line);margin:0 auto}
 
-  /* Hero : 프레임형 */
-  .hero{padding:0;position:relative;height:100vh;height:100svh;min-height:600px;background:var(--bg);overflow:hidden}
-  .frame-date{position:absolute;left:0;right:0;top:calc(19px + env(safe-area-inset-top));margin:0;text-align:center;
-       font-family:var(--serif);font-size:12px;letter-spacing:.3em;color:#2b2b2b}
-  .hero-img{position:absolute;left:34px;right:34px;top:52px;bottom:72px;width:calc(100% - 68px);height:calc(100% - 124px);
-       object-fit:cover;object-position:center 30%;display:block;background:#eee}
-  .hero.bw .hero-img{filter:grayscale(1) contrast(1.05)}
-  .hello{position:absolute;left:34px;right:34px;top:calc(52px + 6%);z-index:2;margin:0;white-space:nowrap;
-       font-family:'Hurricane',cursive;font-weight:400;font-size:clamp(60px,19vw,90px);line-height:1.05;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.18)}
-  .hello span{display:block;width:fit-content;padding:.3em .2em .4em;margin:-.3em 0 -.4em;
-       -webkit-mask-image:linear-gradient(90deg,#000 47%,transparent 53%);mask-image:linear-gradient(90deg,#000 47%,transparent 53%);
-       -webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
-       -webkit-mask-position:100% 0;mask-position:100% 0;animation:pen 1.4s .4s cubic-bezier(.45,.05,.55,.95) forwards}
-  .hello .w1{margin-left:2%}
-  .hello .w2{margin-left:auto;margin-right:0;animation-duration:1.7s;animation-delay:1.75s}
-  @keyframes pen{to{-webkit-mask-position:0 0;mask-position:0 0}}
-  @media (prefers-reduced-motion:reduce){.hello span{animation:none;-webkit-mask-image:none;mask-image:none}}
-  .side{position:absolute;top:50%;font-family:var(--serif);font-size:11px;letter-spacing:.32em;color:#2b2b2b;white-space:nowrap}
-  .side.l{left:17px;transform:translate(-50%,-50%) rotate(-90deg)}
-  .side.r{right:17px;transform:translate(50%,-50%) rotate(90deg)}
-  .frame-names{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;
-       font-family:var(--serif);font-size:15px;letter-spacing:.1em;color:#2b2b2b}
-  .frame-names span{font-size:11px;margin:0 8px;vertical-align:.1em}
+  /* Hero : 매거진 포스터형 */
+  .hero{padding:0;position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;
+       background-color:#ecebe7;
+       background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+         radial-gradient(120% 80% at 20% 10%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),
+         radial-gradient(90% 70% at 90% 85%,rgba(0,0,0,.05),rgba(0,0,0,0) 70%)}
+  .poster{position:absolute;left:22px;right:22px;top:calc(76px + env(safe-area-inset-top));bottom:calc(26px + env(safe-area-inset-bottom));
+       display:flex;flex-direction:column}
+  .p-date{position:absolute;left:24px;top:calc(26px + env(safe-area-inset-top));margin:0;
+       font-family:'Playfair Display',serif;font-style:italic;font-size:30px;letter-spacing:-.01em;color:#33402f}
+  .marry span{display:inline-block}
+  .marry{margin:0;font-family:'Anton',sans-serif;font-weight:400;line-height:.84;text-align:center;white-space:nowrap;letter-spacing:.01em;
+       color:#2f3a2c;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-repeat:no-repeat}
+  .p-photo{flex:1;background-repeat:no-repeat;background-color:#cfc9bf;position:relative}
+  .p-names{position:absolute;left:18px;bottom:22px;margin:0;font-family:'Oswald',sans-serif;font-weight:300;font-size:40px;
+       line-height:1.02;letter-spacing:.02em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.25)}
 
   /* 신랑 · 신부 소개 (스크롤 후) */
   .intro{padding:20px 20px 60px;text-align:center}
@@ -162,12 +155,13 @@
 
   <!-- 1. 메인 -->
   <section class="hero">
-    <p class="frame-date">2027.03.07. SUN 12:40</p>
-    <img class="hero-img" id="heroImg" alt="">
-    <h1 class="hello" id="hello" aria-label="Happy Wedding"><span class="w1">Happy</span><span class="w2">Wedding</span></h1>
-    <p class="side l">TO LOVE &amp; TO CHERISH</p>
-    <p class="side r">WEDDING INVITATION</p>
-    <p class="frame-names">최문혁<span>♥</span>주수현</p>
+    <p class="p-date">27.03.07 Sunday</p>
+    <div class="poster" id="poster">
+      <h1 class="marry" id="marry"><span>MARRY</span></h1>
+      <div class="p-photo" id="pPhoto" role="img" aria-label="최문혁 주수현 웨딩 사진">
+        <p class="p-names">MUNHYEOK<br>SUHYEON</p>
+      </div>
+    </div>
   </section>
 
 
@@ -323,7 +317,23 @@ async function copy(text,msg){
 // 이미지 없을 때 빈 배경으로 표시
 function safeImg(img,src){ img.src=src; img.onerror=()=>{ img.onerror=null; img.src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="; }; }
 
-safeImg($("heroImg"), CONFIG.mainPhoto);
+// 포스터 : MARRY 글자 속까지 사진이 이어지게
+(function(){
+  const img=new Image(), P=$("poster"), T=$("marry"), F=$("pPhoto");
+  function fit(){
+    // MARRY 글자를 포스터 폭에 꽉 맞춤
+    T.style.fontSize="100px"; const w=T.firstElementChild.getBoundingClientRect().width; T.style.fontSize=(100*P.clientWidth/w*0.995)+"px";
+    if(!img.naturalWidth) return;
+    // CROP_TOP: 사진 위쪽을 얼마나 잘라낼지 (0.27 = 위 27%를 잘라 MARRY 글자가 문 위에 오게)
+    const CROP_TOP=0.27, nw=img.naturalWidth, nh=img.naturalHeight*(1-CROP_TOP);
+    const W=P.clientWidth, H=P.clientHeight, r=Math.max(W/nw,H/nh);
+    const sw=nw*r, sh=img.naturalHeight*r, ox=(W-sw)/2, oy=-img.naturalHeight*CROP_TOP*r;
+    [T,F].forEach(el=>{ el.style.backgroundImage=`url("${img.src}")`; el.style.backgroundSize=`${sw}px ${sh}px`;
+      el.style.backgroundPosition=`${ox}px ${oy-el.offsetTop}px`; });
+  }
+  img.onload=fit; img.src=CONFIG.mainPhoto;
+  addEventListener("resize",fit); if(document.fonts) document.fonts.ready.then(fit); fit();
+})();
 // 함께한 시간
 (function(){
   const M=new Date(CONFIG.metDate), p2=n=>String(n).padStart(2,"0");
