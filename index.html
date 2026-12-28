@@ -42,7 +42,7 @@
   .marry span{display:inline-block}
   .marry .bl{display:inline-block;width:0;height:0;vertical-align:baseline}
   .marry{margin:0;font-family:'Anton',sans-serif;font-weight:400;line-height:.84;text-align:center;white-space:nowrap;letter-spacing:.01em;
-       color:#2f3a2c;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-repeat:no-repeat}
+       color:#212d40}
   .p-photo{flex:1;background-repeat:no-repeat;background-color:#cfc9bf;position:relative}
   .p-names{position:absolute;left:18px;bottom:22px;margin:0;font-family:'Oswald',sans-serif;font-weight:300;font-size:40px;
        line-height:1.02;letter-spacing:.02em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.25)}
@@ -157,7 +157,7 @@
     <div class="poster" id="poster">
       <h1 class="marry" id="marry"><span>MARRY</span><i class="bl" aria-hidden="true"></i></h1>
       <div class="p-photo" id="pPhoto" role="img" aria-label="최문혁 주수현 웨딩 사진">
-        <p class="p-names">MOONHYUK<br>SOOHYUN</p>
+        <p class="p-names">MUNHYEOK<br>SUHYEON</p>
       </div>
     </div>
   </section>
@@ -337,12 +337,8 @@ function safeImg(img,src){ img.src=src; img.onerror=()=>{ img.onerror=null; img.
     // 내린 만큼 아래가 비면 살짝 키워서 채움
     if(oy+nh0*r<H){ r=(H-(LB+HEAD_GAP))/(nh0*(1-HEAD_TOP)); oy=LB+HEAD_GAP-nh0*HEAD_TOP*r; r=Math.max(r,W/nw); }
     const sw=nw*r, sh=nh0*r, ox=(W-sw)/2;
-    [T,F].forEach(el=>{ el.style.backgroundImage=`url("${img.src}")`; el.style.backgroundSize=`${sw}px ${sh}px`;
-      el.style.backgroundPosition=`${ox}px ${oy-el.offsetTop}px`; });
-    // 글자 윗부분이 흰 벽이라 흐려 보이지 않게 위쪽만 네이비로 살짝 덮음
-    T.style.backgroundImage=`linear-gradient(to bottom,rgba(33,45,64,.92),rgba(33,45,64,.55) 55%,rgba(33,45,64,0)),url("${img.src}")`;
-    T.style.backgroundSize=`100% 100%, ${sw}px ${sh}px`;
-    T.style.backgroundPosition=`0 0, ${ox}px ${oy-T.offsetTop}px`;
+    F.style.backgroundImage=`url("${img.src}")`; F.style.backgroundSize=`${sw}px ${sh}px`;
+    F.style.backgroundPosition=`${ox}px ${oy-F.offsetTop}px`;
   }
   img.onload=fit; img.src=CONFIG.mainPhoto;
   addEventListener("resize",fit); if(document.fonts) document.fonts.ready.then(fit); fit();
