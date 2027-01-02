@@ -226,13 +226,24 @@ body{background:var(--frame);padding:10px}
 .map-links a:active{background:var(--paper);color:var(--accent)}
 .copy-ico{border:none;background:none;padding:0 0 0 6px;vertical-align:-3px;cursor:pointer}
 .copy-ico svg{width:17px;height:17px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round}
+
+/* ── 첫 화면: 일러스트 → 실사 사진으로 스르륵 바뀜 ── */
+.intro-cover{background:#eaf1f7;overflow:hidden}
+.intro-cover .ic-bg{position:absolute;inset:-40px;background:url("images/image1.jpg") center/cover;filter:blur(28px);opacity:.7}
+.intro-cover .ic-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.intro-cover .ic-photo{opacity:0;animation:icfade 2.4s ease-in-out 2s forwards}   /* 2초 뒤부터 2.4초 동안 실사로 전환 */
+@keyframes icfade{to{opacity:1}}
+.intro-cover .c-tap{z-index:2;color:#fff;font-size:14px;text-shadow:0 1px 8px rgba(0,0,0,.45);opacity:0;
+  animation:icin .8s ease 4.6s forwards, tapblink 1.8s ease-in-out 5.4s infinite}
+@keyframes icin{to{opacity:1}}
+@media (min-aspect-ratio:3/4){ .intro-cover .ic-img{object-fit:contain} }   /* PC처럼 가로 화면은 잘리지 않게 전체 표시 */
 </style>
 </head>
 <body class="locked">
 <div class="intro-cover" id="introCover" role="button" aria-label="청첩장 열기">
-  <p class="c-label">WEDDING INVITATION</p>
-  <p class="c-names">최문혁<i style="color:var(--heart)">♥</i>주수현</p>
-  <p class="c-date">2027. 3. 7. SUN 12:40</p>
+  <div class="ic-bg" aria-hidden="true"></div>
+  <img class="ic-img" src="images/image1.jpg" alt="문혁 수현 일러스트">
+  <img class="ic-img ic-photo" src="images/image2.jpg" alt="문혁 수현 웨딩 사진">
   <p class="c-tap">화면을 터치해 주세요</p>
 </div>
 <audio id="bgm" src="music/bgm_(F).mp3" loop autoplay preload="auto"></audio>
