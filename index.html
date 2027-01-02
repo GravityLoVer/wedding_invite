@@ -95,13 +95,13 @@
   .btn.full{width:100%;border-radius:10px}
 
   /* Calendar */
-  .calendar{background:var(--paper);border-radius:14px;padding:26px 18px;border:1px solid var(--line)}
-  .cal-title{font-family:var(--serif);font-size:19px;letter-spacing:.2em;margin-bottom:18px}
+  .calendar{background:none;padding:6px 6px 10px}
+  .cal-title{font-family:'Oswald',sans-serif;font-weight:300;font-size:17px;letter-spacing:.35em;color:var(--accent);margin-bottom:18px;padding-left:.35em}
   .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:8px;font-size:13px}
-  .cal-grid .dow{color:var(--sub);font-size:12px;padding-bottom:6px}
+  .cal-grid .dow{color:var(--sub);font-size:12px;padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid var(--divider)}
   .cal-grid .sun{color:#d06c6c}
   .cal-grid .day{height:34px;display:flex;align-items:center;justify-content:center}
-  .cal-grid .day.on span{background:var(--accent);color:#fff;width:34px;height:34px;border-radius:50%;
+  .cal-grid .day.on span{background:none;color:var(--accent);border:1.5px solid var(--accent);width:34px;height:34px;border-radius:50%;
        display:flex;align-items:center;justify-content:center;font-weight:500}
   .dday{margin-top:28px;font-family:var(--serif);font-size:15px}
   .dday b{color:var(--accent);font-weight:700}
@@ -178,7 +178,7 @@
 body.locked{overflow:hidden}
 
 /* ── 영문 글씨 전부 손글씨체로 ── */
-.label,.greeting p.label,.day-hwd,.cal-title{font-family:var(--en) !important;color:var(--en-color) !important;letter-spacing:.06em !important;font-weight:500}
+.label,.greeting p.label,.day-hwd{font-family:var(--en) !important;color:var(--en-color) !important;letter-spacing:.06em !important;font-weight:500}
 .p-date,.p-names{font-family:var(--en) !important}
 
 /* ── 섹션 사이 초록 가로선 ── */
