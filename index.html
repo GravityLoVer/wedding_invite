@@ -266,7 +266,7 @@ body{background:var(--frame);padding:10px}
       <p class="cal-title" id="calTitle"></p>
       <div class="cal-grid" id="calGrid"></div>
     </div>
-    <div class="when-where" id="whenWhere"></div>
+    <div class="when-where" id="whenWhere" style="display:none"></div>
     <div class="countdown" id="countdown"></div>
     <p class="dday" id="dday" style="display:none"></p>
     <div style="margin-top:22px"><button class="btn" id="icsBtn">📅 내 캘린더에 저장</button></div>
@@ -285,8 +285,8 @@ body{background:var(--frame);padding:10px}
 
   <!-- 5. 오시는 길 -->
   <section class="fade">
-    <p class="label" style="margin-bottom:18px">LOCATION</p>
-    <p class="place-name" id="placeName"></p>
+    <p class="label" style="margin-bottom:28px">LOCATION</p>
+    <p class="place-name" id="placeName" style="display:none"></p>
     <iframe src="https://maps.google.com/maps?q=라마다+서울+신도림&z=16&output=embed" style="width:100%;height:240px;border:0;border-radius:12px;margin-bottom:14px" loading="lazy"></iframe>
     <div class="transport" id="transport"></div>
     <div class="map-btns">
