@@ -120,12 +120,12 @@
   .g-count{font-size:13px;color:var(--sub);min-width:52px;font-variant-numeric:tabular-nums}
 
   /* Location */
-  .place-name{font-family:var(--serif);font-size:18px}
+  .place-name{font-family:var(--serif);font-size:17px;margin-bottom:18px}
   .place-addr{font-size:14px;color:var(--sub);margin:6px 0 22px}
   .map-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .map-btns .btn{border-radius:10px;padding:12px 0}
-  .transport{text-align:left;margin-top:36px;border-top:1px solid var(--line)}
-  .transport div{padding:18px 4px;border-bottom:1px solid var(--line)}
+  .transport{text-align:left;margin:14px 0;display:grid;gap:10px}
+  .transport div{padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:#fff}
   .transport h3{font-size:14px;font-weight:500;margin-bottom:4px}
   .transport p{font-size:13px;color:var(--sub);white-space:pre-line}
 
@@ -178,13 +178,18 @@ body.locked{overflow:hidden}
 .label,.greeting p.label,.day-hwd,.cal-title{font-family:var(--en) !important;color:var(--en-color) !important;letter-spacing:.06em !important;font-weight:500}
 .p-date,.p-names{font-family:var(--en) !important}
 
-/* ── PC 화면(900px 이상): 책 펼친 것처럼 두 장씩 나란히, 같이 스크롤 / 폰은 그대로 ── */
+/* ── 섹션 사이 초록 가로선 ── */
+.wrap>section.fade+section.fade{background:linear-gradient(var(--frame-line),var(--frame-line)) top center/calc(100% - 12px) 1px no-repeat}
+
+/* ── PC 화면(900px 이상): 맨 위만 [메인 | 인사말] 두 칸, 아래는 한 칸씩 가로선으로 구분 / 폰은 그대로 ── */
 @media (min-width:900px){
-  .wrap{max-width:940px;margin:0 auto;display:grid;grid-template-columns:430px 430px;column-gap:80px;justify-content:center;align-items:start;
-    background:linear-gradient(var(--line),var(--line)) center top/1px 100% no-repeat, var(--bg)}
+  .wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr}
   .wrap>.divider{display:none}
-  .wrap>footer{grid-column:1/-1}
-  .greeting{align-self:center}
+  .hero{grid-column:1;grid-row:1}
+  .greeting{grid-column:2;grid-row:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center;
+    background:linear-gradient(var(--frame-line),var(--frame-line)) left center/1px calc(100% - 12px) no-repeat}
+  .wrap>section.fade:not(.greeting),.wrap>footer{grid-column:1/-1;padding-left:calc(50% - 215px)!important;padding-right:calc(50% - 215px)!important}
+  .intro{background:linear-gradient(var(--frame-line),var(--frame-line)) top center/calc(100% - 12px) 1px no-repeat}
 }
 
 /* ── 초록 테두리 + 흰 바탕 ── */
@@ -192,7 +197,8 @@ body{background:var(--frame);padding:10px}
 .wrap{position:relative;border:1px solid var(--frame-line);border-radius:8px}
 .wrap::after{content:"";position:absolute;inset:6px;border:1px solid var(--frame-line);border-radius:5px;pointer-events:none;z-index:5}
 .hero{border-radius:8px 8px 0 0;background-image:none}
-@media (min-width:900px){ body{padding:28px} .wrap{min-height:calc(100vh - 56px)} }
+.intro{padding-top:64px}
+@media (min-width:900px){ body{padding:28px} }
 </style>
 </head>
 <body class="locked">
@@ -261,15 +267,16 @@ body{background:var(--frame);padding:10px}
 
   <!-- 5. 오시는 길 -->
   <section class="fade">
-    <p class="label" style="margin-bottom:28px">LOCATION</p>
+    <p class="label" style="margin-bottom:18px">LOCATION</p>
+    <p class="place-name" id="placeName"></p>
     <iframe src="https://maps.google.com/maps?q=라마다+서울+신도림&z=16&output=embed" style="width:100%;height:240px;border:0;border-radius:12px;margin-bottom:14px" loading="lazy"></iframe>
+    <div class="transport" id="transport"></div>
     <div class="map-btns">
       <a class="btn" id="naverMap" target="_blank" rel="noopener">네이버지도</a>
       <a class="btn" id="kakaoMap" target="_blank" rel="noopener">카카오맵</a>
       <a class="btn" id="tmap">티맵</a>
     </div>
     <div style="margin-top:10px"><button class="btn full" id="copyAddr">주소 복사하기</button></div>
-    <div class="transport" id="transport"></div>
   </section>
 
   <!-- 6. 마음 전하실 곳 -->
@@ -412,8 +419,7 @@ document.title = `${CONFIG.groom.name} ♥ ${CONFIG.bride.name} 결혼합니다`
 
 // Greeting
 $("greetingText").textContent = CONFIG.greeting;
-$("whenWhere").innerHTML = `${W.getFullYear()}년 ${W.getMonth()+1}월 ${W.getDate()}일 ${DOW[W.getDay()]}요일 ${W.getHours()<12?"오전":(W.getHours()===12?"낮":"오후")} ${W.getHours()%12||12}시${W.getMinutes()?` ${W.getMinutes()}분`:""}
-  <small>${CONFIG.venue.name} ${CONFIG.venue.hall}</small>`;
+$("whenWhere").innerHTML = `${W.getFullYear()}년 ${W.getMonth()+1}월 ${W.getDate()}일 ${DOW[W.getDay()]}요일 ${W.getHours()<12?"오전":(W.getHours()===12?"낮":"오후")} ${W.getHours()%12||12}시${W.getMinutes()?` ${W.getMinutes()}분`:""}`;
 
 // Calendar
 $("calTitle").textContent = ["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"][W.getMonth()];
@@ -482,6 +488,7 @@ document.addEventListener("contextmenu",e=>{ if(e.target.tagName==="IMG") e.prev
 
 // Location
 const v=CONFIG.venue, q=encodeURIComponent(v.searchKeyword);
+$("placeName").textContent=`${v.name} ${v.hall}`;
 $("naverMap").href=`https://map.naver.com/p/search/${q}`;
 $("kakaoMap").href=`https://map.kakao.com/link/search/${q}`;
 $("tmap").href=`tmap://route?goalname=${q}&goalx=${v.lng}&goaly=${v.lat}`;
