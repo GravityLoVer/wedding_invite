@@ -65,6 +65,7 @@
   .couple .pic{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#e9e3dc}
   .couple .who{text-align:center;margin:18px 0 22px;position:relative}
   .couple .who small{display:block;font-size:15px;color:var(--sub)}
+  .couple .who small .ui{font-size:12px}
   .couple .who p{font-family:var(--serif);font-size:15px;margin-top:4px}
   .couple .who p b{font-size:21px;font-weight:700;margin-left:4px}
   .couple .hrt{position:absolute;right:-7px;top:62%;transform:translate(50%,-50%);color:#e29a8f;font-size:18px}
@@ -192,10 +193,6 @@
   <!-- 2-1. 신랑 · 신부 소개 -->
   <section class="intro fade">
     <div class="couple" id="couple"></div>
-    <div class="together">
-      <p class="tg-label">함께한 시간</p>
-      <p class="tg-time" id="together"></p>
-    </div>
   </section>
 
   <!-- 3. 날짜 -->
@@ -224,10 +221,7 @@
 
   <!-- 5. 오시는 길 -->
   <section class="fade">
-    <p class="label">LOCATION</p>
-    <h2>오시는 길</h2>
-    <p class="place-name" id="placeName"></p>
-    <p class="place-addr" id="placeAddr"></p>
+    <p class="label" style="margin-bottom:28px">LOCATION</p>
     <iframe src="https://maps.google.com/maps?q=라마다+서울+신도림&z=16&output=embed" style="width:100%;height:240px;border:0;border-radius:12px;margin-bottom:14px" loading="lazy"></iframe>
     <div class="map-btns">
       <a class="btn" id="naverMap" target="_blank" rel="noopener">네이버지도</a>
@@ -362,24 +356,9 @@ function safeImg(img,src){ img.src=src; img.onerror=()=>{ img.onerror=null; img.
   img.onload=fit; img.src=CONFIG.mainPhoto;
   addEventListener("resize",fit); if(document.fonts) document.fonts.ready.then(fit); fit();
 })();
-// 함께한 시간
-(function(){
-  const M=new Date(CONFIG.metDate), p2=n=>String(n).padStart(2,"0");
-  function upd(){
-    const n=new Date(), day=86400000;
-    let y=n.getFullYear()-M.getFullYear(), mo=n.getMonth()-M.getMonth(), d=n.getDate()-M.getDate();
-    let t=(n-new Date(n.getFullYear(),n.getMonth(),n.getDate()))-(M-new Date(M.getFullYear(),M.getMonth(),M.getDate()));
-    if(t<0){t+=day;d--;}
-    if(d<0){mo--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate();}
-    if(mo<0){y--;mo+=12;}
-    const h=Math.floor(t/3600000), mi=Math.floor(t%3600000/60000), se=Math.floor(t%60000/1000);
-    $("together").innerHTML=`<b>${y}</b>년 <b>${mo}</b>개월 <b>${d}</b>일`;
-  }
-  upd(); setInterval(upd,1000);
-})();
 // 신랑 · 신부 소개
 (function(){
-  const rel=s=>`${s.father} · ${s.mother}의 ${s.order}`;
+  const rel=s=>`${s.father} · ${s.mother}<span class="ui">의</span> ${s.order}`;
   const rows=(s,pf)=>[["이름",s.name],["생일",pf.birth],["MBTI",pf.mbti],["직업",pf.job],["성격",pf.personality],["별명",pf.nickname]]
     .filter(([,v])=>v).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("");
   const col=(s,pf,role)=>`<div>
@@ -463,7 +442,6 @@ document.addEventListener("contextmenu",e=>{ if(e.target.tagName==="IMG") e.prev
 
 // Location
 const v=CONFIG.venue, q=encodeURIComponent(v.searchKeyword);
-$("placeName").textContent=v.name; $("placeAddr").textContent=v.address;
 $("naverMap").href=`https://map.naver.com/p/search/${q}`;
 $("kakaoMap").href=`https://map.kakao.com/link/search/${q}`;
 $("tmap").href=`tmap://route?goalname=${q}&goalx=${v.lng}&goaly=${v.lat}`;
@@ -494,7 +472,7 @@ document.querySelectorAll(".fade").forEach(el=>io.observe(el));
 /* ── 배경음악: 모바일은 자동재생이 막혀 있어서, 첫 터치/스크롤 때 재생 시작 ── */
 (function(){
   const a=$("bgm"), b=$("bgmBtn"); if(!a||!b) return;
-  a.volume=0.3;
+  a.volume=0.5;
   let userMuted=false;
   const play=()=>a.play().then(()=>b.classList.remove("muted")).catch(()=>{});
   const first=()=>{ if(!userMuted) play(); ["pointerdown","pointerup","touchend","click","keydown"].forEach(e=>window.removeEventListener(e,first,true)); };
