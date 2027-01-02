@@ -18,8 +18,8 @@
 
 <style>
   :root{
-    --bg:#fbf9f6; --paper:#ffffff; --ink:#3d3a36; --sub:#8a847c;
-    --line:#ece7e0; --accent:#b98b73; --accent-soft:#f4ebe5;
+    --bg:#eef1e7; --paper:#fbfcf8; --ink:#3d3a36; --sub:#8a847c;
+    --line:#dde3d4; --accent:#6f8466; --accent-soft:#e4e9dc; --heart:#d99a8b;
     --serif:'Gowun Batang', serif; --sans:'Noto Sans KR', sans-serif;
     --en:'Edu QLD Hand', cursive;   /* 영문 폰트 */
     --en-color:var(--accent);       /* 영문 글씨 색 : #b98b73 같은 색코드로 바꾸면 됨 */
@@ -36,7 +36,7 @@
 
   /* Hero : 매거진 포스터형 */
   .hero{padding:0;position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;
-       background-color:#ecebe7;
+       background-color:var(--bg);
        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
          radial-gradient(120% 80% at 20% 10%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),
          radial-gradient(90% 70% at 90% 85%,rgba(0,0,0,.05),rgba(0,0,0,0) 70%)}
@@ -70,7 +70,7 @@
   .couple .who small .ui{font-size:12px}
   .couple .who p{font-family:var(--serif);font-size:15px;margin-top:4px}
   .couple .who p b{font-size:21px;font-weight:700;margin-left:4px}
-  .couple .hrt{position:absolute;right:-7px;top:62%;transform:translate(50%,-50%);color:#e29a8f;font-size:18px}
+  .couple .hrt{position:absolute;right:-7px;top:62%;transform:translate(50%,-50%);color:var(--heart);font-size:18px}
   .prof{display:grid;grid-template-columns:44px 1fr;row-gap:12px;font-size:13.5px;padding-left:6px}
   .prof dt{font-family:var(--serif);color:var(--accent)}
   .prof dd{color:var(--ink)}
@@ -182,7 +182,7 @@ body.locked{overflow:hidden}
 <body class="locked">
 <div class="intro-cover" id="introCover" role="button" aria-label="청첩장 열기">
   <p class="c-label">WEDDING INVITATION</p>
-  <p class="c-names">최문혁<i>♥</i>주수현</p>
+  <p class="c-names">최문혁<i style="color:var(--heart)">♥</i>주수현</p>
   <p class="c-date">2027. 3. 7. SUN 12:40</p>
   <p class="c-tap">화면을 터치해 주세요</p>
 </div>
