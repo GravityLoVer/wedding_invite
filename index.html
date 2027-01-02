@@ -159,9 +159,27 @@
 .bgm-btn.muted .on{display:none}.bgm-btn.muted .off{display:block}
 .bgm-btn:not(.muted){animation:bgmspin 6s linear infinite}
 @keyframes bgmspin{to{transform:rotate(360deg)}}
+
+/* ── 첫 화면 표지 (터치하면 열리면서 음악 시작) ── */
+.intro-cover{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;cursor:pointer;transition:opacity .9s ease,visibility .9s;-webkit-tap-highlight-color:transparent}
+.intro-cover.hide{opacity:0;visibility:hidden}
+.intro-cover .c-label{font-family:var(--serif);font-size:21px;letter-spacing:.2em;color:var(--accent)}
+.intro-cover .c-names{font-family:var(--serif);font-size:24px;color:var(--ink);margin:22px 0 8px}
+.intro-cover .c-names i{font-style:normal;color:#e29a8f;margin:0 10px;font-size:18px}
+.intro-cover .c-date{font-family:var(--serif);font-size:15px;color:var(--sub);letter-spacing:.08em}
+.intro-cover .c-tap{position:absolute;bottom:calc(60px + env(safe-area-inset-bottom));font-size:13px;color:var(--sub);letter-spacing:.1em;animation:tapblink 1.8s ease-in-out infinite}
+@keyframes tapblink{0%,100%{opacity:.35}50%{opacity:1}}
+body.locked{overflow:hidden}
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="intro-cover" id="introCover" role="button" aria-label="청첩장 열기">
+  <p class="c-label">WEDDING INVITATION</p>
+  <p class="c-names">최문혁<i>♥</i>주수현</p>
+  <p class="c-date">2027. 3. 7. SUN 12:40</p>
+  <p class="c-tap">화면을 터치해 주세요</p>
+</div>
 <audio id="bgm" src="music/bgm_(F).mp3" loop autoplay preload="auto"></audio>
 <button class="bgm-btn muted" id="bgmBtn" aria-label="배경음악 켜기/끄기">
   <svg class="on" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
@@ -475,8 +493,10 @@ document.querySelectorAll(".fade").forEach(el=>io.observe(el));
   a.volume=0.5;
   let userMuted=false;
   const play=()=>a.play().then(()=>b.classList.remove("muted")).catch(()=>{});
-  const first=()=>{ if(!userMuted) play(); ["pointerdown","pointerup","touchend","click","keydown"].forEach(e=>window.removeEventListener(e,first,true)); };
-  ["pointerdown","pointerup","touchend","click","keydown"].forEach(e=>window.addEventListener(e,first,{capture:true,passive:true}));
+  // 재생에 성공할 때까지 터치할 때마다 계속 시도 (아이폰은 손을 뗄 때만 허용해서 첫 시도가 실패할 수 있음)
+  const ev=["pointerdown","pointerup","touchend","click","keydown"];
+  const first=()=>{ if(userMuted) return; a.play().then(()=>{ b.classList.remove("muted"); ev.forEach(e=>window.removeEventListener(e,first,true)); }).catch(()=>{}); };
+  ev.forEach(e=>window.addEventListener(e,first,{capture:true,passive:true}));
   play(); // PC 등 자동재생 허용되는 곳은 바로 재생
   b.addEventListener("click",e=>{
     e.stopPropagation();
@@ -485,6 +505,16 @@ document.querySelectorAll(".fade").forEach(el=>io.observe(el));
   // 다른 앱/탭으로 나가면 멈춤
   document.addEventListener("visibilitychange",()=>{ if(document.hidden) a.pause(); else if(!userMuted && !b.classList.contains("muted")) play(); });
   a.addEventListener("error",()=>b.style.display="none"); // 음악 파일 없으면 버튼 숨김
+})();
+
+/* ── 표지 터치 → 표지 사라지면서 음악 재생 ── */
+(function(){
+  const c=$("introCover"), a=$("bgm"), b=$("bgmBtn"); if(!c) return;
+  c.addEventListener("click",()=>{
+    if(a){ a.play().then(()=>b&&b.classList.remove("muted")).catch(()=>{}); }
+    c.classList.add("hide"); document.body.classList.remove("locked");
+    window.scrollTo(0,0);
+  },{once:true});
 })();
 </script>
 </body>
