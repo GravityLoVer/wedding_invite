@@ -127,8 +127,9 @@
   .place-addr{font-size:14px;color:var(--sub);margin:6px 0 22px}
   .map-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .map-btns .btn{border-radius:10px;padding:12px 0}
-  .transport{text-align:left;margin:14px 0;display:grid;gap:10px}
-  .transport div{padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:#fff}
+  .transport{text-align:left;margin:14px 0;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+  .transport div{padding:16px 20px}
+  .transport div+div{border-top:1px solid var(--line)}
   .transport h3{font-size:14px;font-weight:500;margin-bottom:4px}
   .transport p{font-size:13px;color:var(--sub);white-space:pre-line}
 
