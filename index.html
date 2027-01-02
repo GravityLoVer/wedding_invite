@@ -92,7 +92,7 @@
 
   /* Calendar */
   .calendar{background:var(--paper);border-radius:14px;padding:26px 18px;border:1px solid var(--line)}
-  .cal-title{font-family:var(--serif);font-size:17px;margin-bottom:18px}
+  .cal-title{font-family:var(--serif);font-size:19px;letter-spacing:.2em;margin-bottom:18px}
   .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:8px;font-size:13px}
   .cal-grid .dow{color:var(--sub);font-size:12px;padding-bottom:6px}
   .cal-grid .sun{color:#d06c6c}
@@ -287,14 +287,14 @@ const CONFIG = {
 
   accounts: {
     groom: [
-      { who: "신랑", bank: "국민은행", number: "535901-01-126459", holder: "최문혁" },
-      { who: "신랑 아버지", bank: "○○은행", number: "000-0000-0000", holder: "최규순" },
-      { who: "신랑 어머니", bank: "○○은행", number: "000-0000-0000", holder: "기은임" }
+      { who: "", bank: "국민은행", number: "535901-01-126459", holder: "최문혁" },
+      { who: "아버지", bank: "농협", number: "302-0465-3553-21", holder: "최규순" },
+      { who: "어머니", bank: "신한", number: "110-021-648572", holder: "기은임" }
     ],
     bride: [
-      { who: "신부", bank: "○○은행", number: "000-0000-0000", holder: "주수현" },
-      { who: "신부 아버지", bank: "○○은행", number: "000-0000-0000", holder: "주광일" },
-      { who: "신부 어머니", bank: "○○은행", number: "000-0000-0000", holder: "조춘미" }
+      { who: "", bank: "○○은행", number: "000-0000-0000", holder: "주수현" },
+      { who: "아버지", bank: "○○은행", number: "000-0000-0000", holder: "주광일" },
+      { who: "어머니", bank: "○○은행", number: "000-0000-0000", holder: "조춘미" }
     ]
   },
 
@@ -376,7 +376,7 @@ $("whenWhere").innerHTML = `${W.getFullYear()}년 ${W.getMonth()+1}월 ${W.getDa
   <small>${CONFIG.venue.name} ${CONFIG.venue.hall}</small>`;
 
 // Calendar
-$("calTitle").textContent = `${W.getFullYear()}. ${W.getMonth()+1}`;
+$("calTitle").textContent = ["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"][W.getMonth()];
 (function(){
   const g=$("calGrid"); let h="";
   DOW.forEach((d,i)=> h+=`<div class="dow ${i===0?"sun":""}">${d}</div>`);
@@ -452,7 +452,7 @@ $("transport").innerHTML=CONFIG.transport.map(t=>`<div><h3>${t.title}</h3><p>${t
 const accHtml=(title,list)=>`<div class="acc-group">
   <button class="acc-head">${title}<span class="arrow">▾</span></button>
   <div class="acc-body">${list.map(a=>`<div class="acc-row">
-    <div><div class="who">${a.who} · ${a.holder}</div><div class="num">${a.bank} ${a.number}</div></div>
+    <div><div class="who">${a.who?a.who+" ":""}${a.holder}</div><div class="num">${a.bank} ${a.number}</div></div>
     <button class="btn" data-copy="${a.bank} ${a.number} ${a.holder}">복사</button></div>`).join("")}</div></div>`;
 $("accounts").innerHTML=accHtml("신랑측 계좌번호",CONFIG.accounts.groom)+accHtml("신부측 계좌번호",CONFIG.accounts.bride);
 document.querySelectorAll(".acc-head").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
