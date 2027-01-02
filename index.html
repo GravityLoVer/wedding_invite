@@ -14,13 +14,15 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Anton&family=Oswald:wght@300;400&family=Playfair+Display:ital@1&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Edu+QLD+Hand:wght@400..700&family=Anton&family=Oswald:wght@300;400&family=Playfair+Display:ital@1&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
   :root{
     --bg:#fbf9f6; --paper:#ffffff; --ink:#3d3a36; --sub:#8a847c;
     --line:#ece7e0; --accent:#b98b73; --accent-soft:#f4ebe5;
     --serif:'Gowun Batang', serif; --sans:'Noto Sans KR', sans-serif;
+    --en:'Edu QLD Hand', cursive;   /* 영문 폰트 */
+    --en-color:var(--accent);       /* 영문 글씨 색 : #b98b73 같은 색코드로 바꾸면 됨 */
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;touch-action:manipulation;-webkit-text-size-adjust:100%}
@@ -171,6 +173,10 @@
 .intro-cover .c-tap{position:absolute;bottom:calc(60px + env(safe-area-inset-bottom));font-size:13px;color:var(--sub);letter-spacing:.1em;animation:tapblink 1.8s ease-in-out infinite}
 @keyframes tapblink{0%,100%{opacity:.35}50%{opacity:1}}
 body.locked{overflow:hidden}
+
+/* ── 영문 글씨 전부 손글씨체로 ── */
+.label,.greeting p.label,.day-hwd,.cal-title{font-family:var(--en) !important;color:var(--en-color) !important;letter-spacing:.06em !important;font-weight:500}
+.p-date,.p-names{font-family:var(--en) !important}
 </style>
 </head>
 <body class="locked">
