@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="최문혁♥주수현 결혼합니다">
 <meta property="og:description" content="저희 결혼식에 초대합니다">
-<meta property="og:image" content="https://moon-soo-weddinginvite.vercel.app/images/URL_image.jpg">
+<meta property="og:image" content="https://moon-soo-weddinginvite.vercel.app/images/og.jpg">
 <meta property="og:url" content="https://moon-soo-weddinginvite.vercel.app/">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -362,6 +362,26 @@ body{background:var(--frame);padding:10px}
 .heart-rain{opacity:0;transition:opacity 1.2s}   /* 봉투 화면에선 하트 숨김 → 사진 나올 때부터 */
 body.hearts .heart-rain{opacity:1}
 .ic-fall i.ol{font-family:'Noto Sans KR',sans-serif;font-weight:400;text-shadow:none}   /* 선으로 된 하트 */
+
+/* ── LOCATION : 지금 디자인(아이보리·손글씨 톤)에 맞게 ── */
+.map-card{position:relative;padding:8px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 18px rgba(120,90,80,.08);margin-bottom:22px}
+.map-card iframe{display:block;width:100%!important;height:230px!important;margin:0!important;border-radius:10px!important;filter:saturate(.55) sepia(.12) brightness(1.03)}
+.map-card .pin-tag{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);background:var(--bg);border:1px solid var(--line);border-radius:999px;
+  padding:4px 14px;font-family:var(--point);font-size:13px;color:var(--ink);white-space:nowrap;box-shadow:0 2px 6px rgba(120,90,80,.06)}
+.map-card .pin-tag b{color:var(--accent);font-weight:400;margin-right:4px}
+.transport{border:none!important;background:none!important;border-radius:0!important;margin:26px 0 18px!important}
+.transport div{position:relative;padding:16px 4px 16px 50px!important}
+.transport div+div{border-top:1px dashed var(--line)!important}
+.transport .t-ico{position:absolute;left:4px;top:15px;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);display:flex;align-items:center;justify-content:center}
+.transport .t-ico svg{width:18px;height:18px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.transport h3{font-family:var(--point);font-weight:400!important;font-size:15px!important;color:var(--accent);margin-bottom:3px!important}
+.transport p{font-size:14px!important;color:var(--ink)!important;line-height:1.75}
+.map-links{display:flex!important;gap:8px;border:none!important;background:none!important;border-radius:0!important;overflow:visible!important}
+.map-links a{flex:1;border:1px solid var(--line)!important;border-radius:999px;background:var(--paper);padding:11px 0!important;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.map-links a+a{border-left:1px solid var(--line)!important}
+.map-links a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+#naverMap{--c:#3fbf6b}#kakaoMap{--c:#f3c623}#tmap{--c:#5b7cf5}
+.map-links a:active{background:var(--accent-soft)!important}
 </style>
 </head>
 <body class="locked">
@@ -472,7 +492,7 @@ body.hearts .heart-rain{opacity:1}
   <section class="fade">
     <p class="label" style="margin-bottom:28px">LOCATION</p>
     <p class="place-name" id="placeName" style="display:none"></p>
-    <iframe src="https://maps.google.com/maps?q=라마다+서울+신도림&z=16&output=embed" style="width:100%;height:240px;border:0;border-radius:12px;margin-bottom:14px" loading="lazy"></iframe>
+    <div class="map-card"><iframe src="https://maps.google.com/maps?q=라마다+서울+신도림&z=16&output=embed" style="border:0" loading="lazy"></iframe><span class="pin-tag"><b>♥</b>라마다 서울 신도림 호텔 14F</span></div>
     <div class="transport" id="transport"></div>
     <div class="map-links">
       <a id="naverMap" target="_blank" rel="noopener">네이버지도</a><a id="kakaoMap" target="_blank" rel="noopener">카카오맵</a><a id="tmap">티맵</a>
@@ -673,7 +693,10 @@ $("naverMap").href=`https://map.naver.com/p/search/${q}`;
 $("kakaoMap").href=`https://map.kakao.com/link/search/${q}`;
 $("tmap").href=`tmap://route?goalname=${q}&goalx=${v.lng}&goaly=${v.lat}`;
 const copyIco='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>';
-$("transport").innerHTML=CONFIG.transport.map(t=>`<div><h3>${t.title}</h3><p>${t.desc}${t.title==="주소"?`<button class="copy-ico" id="copyAddr" aria-label="주소 복사">${copyIco}</button>`:""}</p></div>`).join("");
+const tIco={"주소":'<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+  "지하철":'<svg viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 11h12M9 19.5l-2 1.5M15 19.5l2 1.5"/><circle cx="9.3" cy="13.8" r=".6"/><circle cx="14.7" cy="13.8" r=".6"/></svg>',
+  "주차":'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 16.5v-9h3a2.6 2.6 0 0 1 0 5.2h-3"/></svg>'};
+$("transport").innerHTML=CONFIG.transport.map(t=>`<div><span class="t-ico">${tIco[t.title]||""}</span><h3>${t.title}</h3><p>${t.desc}${t.title==="주소"?`<button class="copy-ico" id="copyAddr" aria-label="주소 복사">${copyIco}</button>`:""}</p></div>`).join("");
 $("copyAddr").onclick=()=>copy(t0addr(),"주소가 복사되었습니다");
 function t0addr(){ const a=CONFIG.transport.find(t=>t.title==="주소"); return a?a.desc.split("\n")[0]:v.address; }
 
