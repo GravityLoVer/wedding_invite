@@ -14,7 +14,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Edu+QLD+Hand:wght@400..700&family=Diphylleia&family=Nanum+Gothic:wght@400;700&family=Anton&family=Oswald:wght@300;400&family=Playfair+Display:ital@1&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Edu+QLD+Hand:wght@400..700&family=Gowun+Dodum&family=Anton&family=Oswald:wght@300;400&family=Playfair+Display:ital@1&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
   :root{
@@ -22,8 +22,8 @@
     --line:#e1e7d8; --frame:#dce4d1; --frame-line:#b9c6aa; --accent:#6f8466; --accent-soft:#e4e9dc; --heart:#d99a8b;
     --serif:'Gowun Batang', serif; --sans:'Noto Sans KR', sans-serif;
     --en:'Edu QLD Hand', cursive;   /* 영문 폰트 */
-    --point:'Diphylleia', serif;   /* 강조 문구 폰트 */
-    --greet:'Nanum Gothic', sans-serif;   /* 인사말 폰트 */
+    --point:'Noto Sans KR', sans-serif;   /* 강조 문구 폰트 */
+    --greet:'Gowun Dodum', sans-serif;   /* 인사말 폰트 */
     --en-color:var(--accent);       /* 영문 글씨 색 : #b98b73 같은 색코드로 바꾸면 됨 */
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -68,7 +68,7 @@
   .couple{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;text-align:left}
   .couple .pic{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#e9e3dc}
   .couple .who{text-align:center;margin:18px 0 22px;position:relative}
-  .couple .who small{display:block;font-size:15px;color:var(--sub)}
+  .couple .who small{display:block;font-size:clamp(13px,3.75vw,15px);color:var(--sub);white-space:nowrap}
   .couple .who small .ui{font-size:12px}
   .couple .who p{font-family:var(--serif);font-size:15px;margin-top:4px}
   .couple .who p b{font-size:21px;font-weight:700;margin-left:4px}
@@ -78,7 +78,7 @@
   .prof dd{color:var(--ink)}
 
   /* Greeting */ 
-  .greeting p{font-family:var(--greet);font-size:18px;line-height:2.1;white-space:pre-line;color:var(--ink)}
+  .greeting p{font-family:var(--greet);font-size:17px;line-height:2.1;white-space:pre-line;color:var(--ink)}
   .greeting p.label{font-size:21px;line-height:1.4}
   .parents{margin-top:44px;font-size:15px;line-height:2.3}
   .parents b{font-weight:500}
@@ -122,7 +122,8 @@
   .g-count{font-size:13px;color:var(--sub);min-width:52px;font-variant-numeric:tabular-nums}
 
   /* Location */
-  .place-name{font-family:var(--serif);font-size:17px;margin-bottom:18px}
+  .place-name{font-family:var(--serif);font-size:21px;margin-bottom:22px;line-height:1.5}
+  .place-name small{display:block;font-size:17px;color:var(--sub);font-weight:400;margin-top:4px}
   .place-addr{font-size:14px;color:var(--sub);margin:6px 0 22px}
   .map-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .map-btns .btn{border-radius:10px;padding:12px 0}
@@ -203,7 +204,10 @@ body{background:var(--frame);padding:10px}
 @media (min-width:900px){ body{padding:28px} }
 
 /* ── 강조 문구 폰트 (마음 전하실 곳 · 식장 이름 · 신랑신부 이름) ── */
-h2,.place-name,.couple .who p,.couple .who p b{font-family:var(--point) !important;font-weight:400 !important}
+.place-name,.couple .who p{font-family:var(--point) !important;font-weight:400 !important}
+.place-name{font-weight:500 !important}
+.place-name small{font-weight:400 !important}
+.couple .who p b,h2{font-family:var(--point) !important;font-weight:500 !important}
 </style>
 </head>
 <body class="locked">
@@ -333,7 +337,7 @@ const CONFIG = {
 축복해 주시면 감사하겠습니다.`,
 
   transport: [
-    { title: "주소",   desc: "서울 구로구 경인로 624 라마다 신도림 호텔" },
+    { title: "주소",   desc: "서울특별시 구로구 경인로 624" },
     { title: "지하철", desc: "1·2호선 신도림역 1번 출구 도보 5분\n(신도림역 1번 출구 셔틀버스 이용 가능)" },
     { title: "주차",   desc: "호텔 지하주차장 B1~B7\n외부 주차장 신도림동 427-3\n(1시간 30분 무료)" }
   ],
@@ -494,7 +498,7 @@ document.addEventListener("contextmenu",e=>{ if(e.target.tagName==="IMG") e.prev
 
 // Location
 const v=CONFIG.venue, q=encodeURIComponent(v.searchKeyword);
-$("placeName").textContent=`${v.name} ${v.hall}`;
+$("placeName").innerHTML=`${v.name}<small>${v.hall}</small>`;
 $("naverMap").href=`https://map.naver.com/p/search/${q}`;
 $("kakaoMap").href=`https://map.kakao.com/link/search/${q}`;
 $("tmap").href=`tmap://route?goalname=${q}&goalx=${v.lng}&goaly=${v.lat}`;
