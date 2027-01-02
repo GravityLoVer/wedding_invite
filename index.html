@@ -18,8 +18,8 @@
 
 <style>
   :root{
-    --bg:#eef1e7; --paper:#fbfcf8; --ink:#3d3a36; --sub:#8a847c;
-    --line:#dde3d4; --accent:#6f8466; --accent-soft:#e4e9dc; --heart:#d99a8b;
+    --bg:#fefefc; --paper:#f5f7f0; --ink:#3d3a36; --sub:#8a847c;
+    --line:#e1e7d8; --frame:#dce4d1; --frame-line:#b9c6aa; --accent:#6f8466; --accent-soft:#e4e9dc; --heart:#d99a8b;
     --serif:'Gowun Batang', serif; --sans:'Noto Sans KR', sans-serif;
     --en:'Edu QLD Hand', cursive;   /* 영문 폰트 */
     --en-color:var(--accent);       /* 영문 글씨 색 : #b98b73 같은 색코드로 바꾸면 됨 */
@@ -178,15 +178,21 @@ body.locked{overflow:hidden}
 .label,.greeting p.label,.day-hwd,.cal-title{font-family:var(--en) !important;color:var(--en-color) !important;letter-spacing:.06em !important;font-weight:500}
 .p-date,.p-names{font-family:var(--en) !important}
 
-/* ── PC 화면(900px 이상): 왼쪽에 메인(MARRY) 화면 고정 + 오른쪽 내용 스크롤 / 폰은 그대로 ── */
+/* ── PC 화면(900px 이상): 책 펼친 것처럼 두 장씩 나란히, 같이 스크롤 / 폰은 그대로 ── */
 @media (min-width:900px){
-  .wrap{max-width:none;margin:0;overflow:visible}
-  .hero{position:fixed;top:0;left:calc(25% - 215px);width:430px;height:100vh;z-index:1}
-  .wrap::before{content:"";position:fixed;left:50%;top:0;bottom:0;width:1px;background:var(--line);z-index:2}
+  .wrap{max-width:940px;margin:0 auto;display:grid;grid-template-columns:430px 430px;column-gap:80px;justify-content:center;align-items:start;
+    background:linear-gradient(var(--line),var(--line)) center top/1px 100% no-repeat, var(--bg)}
   .wrap>.divider{display:none}
-  .wrap>section:not(.hero),.wrap>footer{margin-left:calc(75% - 215px);max-width:430px}
-  .toast{left:75%}
+  .wrap>footer{grid-column:1/-1}
+  .greeting{align-self:center}
 }
+
+/* ── 초록 테두리 + 흰 바탕 ── */
+body{background:var(--frame);padding:10px}
+.wrap{position:relative;border:1px solid var(--frame-line);border-radius:8px}
+.wrap::after{content:"";position:absolute;inset:6px;border:1px solid var(--frame-line);border-radius:5px;pointer-events:none;z-index:5}
+.hero{border-radius:8px 8px 0 0;background-image:none}
+@media (min-width:900px){ body{padding:28px} .wrap{min-height:calc(100vh - 56px)} }
 </style>
 </head>
 <body class="locked">
