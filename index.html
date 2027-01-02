@@ -177,6 +177,16 @@ body.locked{overflow:hidden}
 /* ── 영문 글씨 전부 손글씨체로 ── */
 .label,.greeting p.label,.day-hwd,.cal-title{font-family:var(--en) !important;color:var(--en-color) !important;letter-spacing:.06em !important;font-weight:500}
 .p-date,.p-names{font-family:var(--en) !important}
+
+/* ── PC 화면(900px 이상): 왼쪽에 메인(MARRY) 화면 고정 + 오른쪽 내용 스크롤 / 폰은 그대로 ── */
+@media (min-width:900px){
+  .wrap{max-width:none;margin:0;overflow:visible}
+  .hero{position:fixed;top:0;left:calc(25% - 215px);width:430px;height:100vh;z-index:1}
+  .wrap::before{content:"";position:fixed;left:50%;top:0;bottom:0;width:1px;background:var(--line);z-index:2}
+  .wrap>.divider{display:none}
+  .wrap>section:not(.hero),.wrap>footer{margin-left:calc(75% - 215px);max-width:430px}
+  .toast{left:75%}
+}
 </style>
 </head>
 <body class="locked">
