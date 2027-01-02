@@ -64,7 +64,7 @@
   .couple{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;text-align:left}
   .couple .pic{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#e9e3dc}
   .couple .who{text-align:center;margin:18px 0 22px;position:relative}
-  .couple .who small{display:block;font-size:12px;color:var(--sub)}
+  .couple .who small{display:block;font-size:15px;color:var(--sub)}
   .couple .who p{font-family:var(--serif);font-size:15px;margin-top:4px}
   .couple .who p b{font-size:21px;font-weight:700;margin-left:4px}
   .couple .hrt{position:absolute;right:-7px;top:62%;transform:translate(50%,-50%);color:#e29a8f;font-size:18px}
@@ -74,6 +74,7 @@
 
   /* Greeting */ 
   .greeting p{font-family:var(--serif);font-size:15px;line-height:2.2;white-space:pre-line}
+  .greeting p.label{font-size:21px;line-height:1.4}
   .parents{margin-top:44px;font-size:15px;line-height:2.3}
   .parents b{font-weight:500}
   .parents small{color:var(--sub);font-size:13px;margin:0 4px}
@@ -285,8 +286,9 @@ const CONFIG = {
 귀한 걸음 하시어 축복해 주시면 감사하겠습니다.`,
 
   transport: [
-    { title: "지하철", desc: "1·2호선 신도림역 1번 출구 도보 5분\n셔틀버스 타는 곳: 신도림역 1번 출구" },
-    { title: "주차",   desc: "서울특별시 구로구 신도림동 427-3" }
+    { title: "주소",   desc: "서울 구로구 경인로 624 라마다 신도림 호텔" },
+    { title: "지하철", desc: "1·2호선 신도림역 1번 출구 도보 5분\n(신도림역 1번 출구 셔틀버스 이용 가능)" },
+    { title: "주차",   desc: "호텔 지하주차장 B1~B7\n외부 주차장 신도림동 427-3\n(1시간 30분 무료)" }
   ],
 
   accounts: {
@@ -492,7 +494,7 @@ document.querySelectorAll(".fade").forEach(el=>io.observe(el));
 /* ── 배경음악: 모바일은 자동재생이 막혀 있어서, 첫 터치/스크롤 때 재생 시작 ── */
 (function(){
   const a=$("bgm"), b=$("bgmBtn"); if(!a||!b) return;
-  a.volume=0.5;
+  a.volume=0.3;
   let userMuted=false;
   const play=()=>a.play().then(()=>b.classList.remove("muted")).catch(()=>{});
   const first=()=>{ if(!userMuted) play(); ["pointerdown","pointerup","touchend","click","keydown"].forEach(e=>window.removeEventListener(e,first,true)); };
