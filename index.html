@@ -217,6 +217,14 @@ body{background:var(--frame);padding:10px}
              radial-gradient(circle,var(--accent) 2.6px,transparent 3px) center/14px 14px no-repeat}
 .greeting .g-info p{display:flex;align-items:center;gap:8px;font-family:var(--point);font-size:15px;line-height:1.4;white-space:nowrap;color:#2e2b28}
 .g-info svg{width:19px;height:19px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── 지도 앱 링크 · 주소 복사 아이콘 ── */
+.map-links{margin:18px 0 4px;font-family:var(--point);font-size:15px;color:var(--ink);display:flex;justify-content:center;align-items:center;gap:14px}
+.map-links a{color:var(--ink);text-decoration:none;cursor:pointer}
+.map-links a:active{color:var(--accent)}
+.map-links i{font-style:normal;color:#c4cbb9;font-size:13px}
+.copy-ico{border:none;background:none;padding:0 0 0 6px;vertical-align:-3px;cursor:pointer}
+.copy-ico svg{width:17px;height:17px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round}
 </style>
 </head>
 <body class="locked">
@@ -289,12 +297,9 @@ body{background:var(--frame);padding:10px}
     <p class="place-name" id="placeName" style="display:none"></p>
     <iframe src="https://maps.google.com/maps?q=라마다+서울+신도림&z=16&output=embed" style="width:100%;height:240px;border:0;border-radius:12px;margin-bottom:14px" loading="lazy"></iframe>
     <div class="transport" id="transport"></div>
-    <div class="map-btns">
-      <a class="btn" id="naverMap" target="_blank" rel="noopener">네이버지도</a>
-      <a class="btn" id="kakaoMap" target="_blank" rel="noopener">카카오맵</a>
-      <a class="btn" id="tmap">티맵</a>
+    <div class="map-links">
+      <a id="naverMap" target="_blank" rel="noopener">네이버지도</a><i>|</i><a id="kakaoMap" target="_blank" rel="noopener">카카오맵</a><i>|</i><a id="tmap">티맵</a>
     </div>
-    <div style="margin-top:10px"><button class="btn full" id="copyAddr">주소 복사하기</button></div>
   </section>
 
   <!-- 6. 마음 전하실 곳 -->
@@ -522,8 +527,10 @@ $("placeName").innerHTML=`${v.name}<small>${v.hall}</small>`;
 $("naverMap").href=`https://map.naver.com/p/search/${q}`;
 $("kakaoMap").href=`https://map.kakao.com/link/search/${q}`;
 $("tmap").href=`tmap://route?goalname=${q}&goalx=${v.lng}&goaly=${v.lat}`;
-$("copyAddr").onclick=()=>copy(v.address,"주소가 복사되었습니다");
-$("transport").innerHTML=CONFIG.transport.map(t=>`<div><h3>${t.title}</h3><p>${t.desc}</p></div>`).join("");
+const copyIco='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>';
+$("transport").innerHTML=CONFIG.transport.map(t=>`<div><h3>${t.title}</h3><p>${t.desc}${t.title==="주소"?`<button class="copy-ico" id="copyAddr" aria-label="주소 복사">${copyIco}</button>`:""}</p></div>`).join("");
+$("copyAddr").onclick=()=>copy(t0addr(),"주소가 복사되었습니다");
+function t0addr(){ const a=CONFIG.transport.find(t=>t.title==="주소"); return a?a.desc.split("\n")[0]:v.address; }
 
 // Accounts
 const accHtml=(title,list)=>`<div class="acc-group">
