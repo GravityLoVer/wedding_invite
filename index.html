@@ -228,7 +228,7 @@ body{background:var(--frame);padding:10px}
 .copy-ico svg{width:17px;height:17px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round}
 
 /* ── 첫 화면 양옆으로 하트가 살랑살랑 떨어짐 ── */
-.ic-fall{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ic-fall{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:101}   /* 첫 화면 + 청첩장 전체에 계속 떨어짐 */
 .ic-fall i{position:absolute;top:-6%;font-style:normal;font-size:var(--s);line-height:1;opacity:0;
   animation:heartFall var(--d) linear var(--dl) infinite;text-shadow:0 1px 3px rgba(201,102,118,.25)}
 @keyframes heartFall{
@@ -242,8 +242,8 @@ body{background:var(--frame);padding:10px}
 .intro-cover{background:#eaf1f7;overflow:hidden}
 .intro-cover .ic-bg{position:absolute;inset:-40px;background:url("images/first_image.jpg") center/cover;filter:blur(28px);opacity:.7}
 /* 사진+낙서 상자 : 폰은 화면 꽉 채움(cover), PC 가로화면은 전체 보이게(contain) */
-.ic-box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);aspect-ratio:1/2;width:max(100vw,calc(100vh/2));width:max(100vw,calc(100dvh/2))}
-@media (min-aspect-ratio:3/4){ .ic-box{width:min(100vw,calc(100vh/2));width:min(100vw,calc(100dvh/2))} }
+.ic-box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);aspect-ratio:7/12;width:max(100vw,calc(100vh*7/12));width:max(100vw,calc(100dvh*7/12))}
+@media (min-aspect-ratio:3/4){ .ic-box{width:min(100vw,calc(100vh*7/12));width:min(100vw,calc(100dvh*7/12))} }
 .ic-photo1{position:absolute;inset:0;width:100%;height:100%;display:block;animation:icZoom 9s ease-out both, icIn 1.2s ease both;opacity:0}
 @keyframes icZoom{from{transform:scale(1.06)}to{transform:scale(1)}}
 .ic-doodle{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -275,11 +275,11 @@ body{background:var(--frame);padding:10px}
 </style>
 </head>
 <body class="locked">
+<div class="ic-fall heart-rain" aria-hidden="true"><i style="left:5.6%;--s:19px;--d:7.5s;--dl:4.8s;--x:-17px;color:#f5b3bb">♥</i><i style="left:86.6%;--s:15px;--d:10.0s;--dl:3.8s;--x:15px;color:#f09aa5">♥</i><i style="left:5.5%;--s:14px;--d:9.7s;--dl:3.1s;--x:-18px;color:#e5808f">♥</i><i style="left:85.2%;--s:23px;--d:6.2s;--dl:6.2s;--x:16px;color:#f5b3bb">♥</i><i style="left:12.7%;--s:23px;--d:7.6s;--dl:6.4s;--x:22px;color:#f09aa5">♥</i><i style="left:95.3%;--s:13px;--d:6.5s;--dl:1.7s;--x:19px;color:#ec8e9b">♥</i><i style="left:8.3%;--s:22px;--d:8.3s;--dl:4.3s;--x:17px;color:#ec8e9b">♥</i><i style="left:92.5%;--s:23px;--d:9.4s;--dl:7.9s;--x:-18px;color:#ec8e9b">♥</i><i style="left:16.5%;--s:23px;--d:8.3s;--dl:5.7s;--x:-18px;color:#ec8e9b">♥</i><i style="left:87.0%;--s:13px;--d:9.4s;--dl:7.9s;--x:-14px;color:#e5808f">♥</i><i style="left:8.2%;--s:14px;--d:7.2s;--dl:6.2s;--x:-11px;color:#e5808f">♥</i><i style="left:88.3%;--s:19px;--d:8.2s;--dl:7.4s;--x:16px;color:#e5808f">♥</i><i style="left:6.6%;--s:13px;--d:8.4s;--dl:0.3s;--x:-22px;color:#ec8e9b">♥</i><i style="left:91.5%;--s:14px;--d:6.2s;--dl:6.9s;--x:14px;color:#f09aa5">♥</i></div>
 <div class="intro-cover" id="introCover" role="button" aria-label="청첩장 열기">
   <div class="ic-bg" aria-hidden="true"></div>
   <div class="ic-box">
     <img class="ic-photo1" src="images/first_image.jpg" alt="문혁 수현 웨딩 사진">
-    <div class="ic-fall" aria-hidden="true"><i style="left:5.6%;--s:19px;--d:7.5s;--dl:4.8s;--x:-17px;color:#f5b3bb">♥</i><i style="left:86.6%;--s:15px;--d:10.0s;--dl:3.8s;--x:15px;color:#f09aa5">♥</i><i style="left:5.5%;--s:14px;--d:9.7s;--dl:3.1s;--x:-18px;color:#e5808f">♥</i><i style="left:85.2%;--s:23px;--d:6.2s;--dl:6.2s;--x:16px;color:#f5b3bb">♥</i><i style="left:12.7%;--s:23px;--d:7.6s;--dl:6.4s;--x:22px;color:#f09aa5">♥</i><i style="left:95.3%;--s:13px;--d:6.5s;--dl:1.7s;--x:19px;color:#ec8e9b">♥</i><i style="left:8.3%;--s:22px;--d:8.3s;--dl:4.3s;--x:17px;color:#ec8e9b">♥</i><i style="left:92.5%;--s:23px;--d:9.4s;--dl:7.9s;--x:-18px;color:#ec8e9b">♥</i><i style="left:16.5%;--s:23px;--d:8.3s;--dl:5.7s;--x:-18px;color:#ec8e9b">♥</i><i style="left:87.0%;--s:13px;--d:9.4s;--dl:7.9s;--x:-14px;color:#e5808f">♥</i><i style="left:8.2%;--s:14px;--d:7.2s;--dl:6.2s;--x:-11px;color:#e5808f">♥</i><i style="left:88.3%;--s:19px;--d:8.2s;--dl:7.4s;--x:16px;color:#e5808f">♥</i><i style="left:6.6%;--s:13px;--d:8.4s;--dl:0.3s;--x:-22px;color:#ec8e9b">♥</i><i style="left:91.5%;--s:14px;--d:6.2s;--dl:6.9s;--x:14px;color:#f09aa5">♥</i></div>
   </div>
   <p class="c-tap">화면을 터치해 주세요</p>
 </div>
