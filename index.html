@@ -14,7 +14,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Edu+QLD+Hand:wght@400..700&family=Anton&family=Oswald:wght@300;400&family=Playfair+Display:ital@1&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Edu+QLD+Hand:wght@400..700&family=Diphylleia&family=Nanum+Gothic:wght@400;700&family=Anton&family=Oswald:wght@300;400&family=Playfair+Display:ital@1&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
   :root{
@@ -22,6 +22,8 @@
     --line:#e1e7d8; --frame:#dce4d1; --frame-line:#b9c6aa; --accent:#6f8466; --accent-soft:#e4e9dc; --heart:#d99a8b;
     --serif:'Gowun Batang', serif; --sans:'Noto Sans KR', sans-serif;
     --en:'Edu QLD Hand', cursive;   /* 영문 폰트 */
+    --point:'Diphylleia', serif;   /* 강조 문구 폰트 */
+    --greet:'Nanum Gothic', sans-serif;   /* 인사말 폰트 */
     --en-color:var(--accent);       /* 영문 글씨 색 : #b98b73 같은 색코드로 바꾸면 됨 */
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -76,7 +78,7 @@
   .prof dd{color:var(--ink)}
 
   /* Greeting */ 
-  .greeting p{font-family:var(--serif);font-size:15px;line-height:2.2;white-space:pre-line}
+  .greeting p{font-family:var(--greet);font-size:18px;line-height:2.1;white-space:pre-line;color:var(--ink)}
   .greeting p.label{font-size:21px;line-height:1.4}
   .parents{margin-top:44px;font-size:15px;line-height:2.3}
   .parents b{font-weight:500}
@@ -199,6 +201,9 @@ body{background:var(--frame);padding:10px}
 .hero{border-radius:8px 8px 0 0;background-image:none}
 .intro{padding-top:64px}
 @media (min-width:900px){ body{padding:28px} }
+
+/* ── 강조 문구 폰트 (마음 전하실 곳 · 식장 이름 · 신랑신부 이름) ── */
+h2,.place-name,.couple .who p,.couple .who p b{font-family:var(--point) !important;font-weight:400 !important}
 </style>
 </head>
 <body class="locked">
@@ -232,7 +237,6 @@ body{background:var(--frame);padding:10px}
   <!-- 2. 인사말 -->
   <section class="greeting fade">
     <p class="label">INVITATION</p>
-    <h2>소중한 분들을 초대합니다</h2>
     <p id="greetingText"></p>
   </section>
 
@@ -320,11 +324,13 @@ const CONFIG = {
   },
 
   greeting:
-`서로의 햇살과 그늘이 되어 준 7년을 지나
-이제는 평생을 함께하기로 약속합니다.
+`서로의 햇살과 그늘이
+되어 준 7년을 지나 이제는
+평생을 함께하기로 약속합니다.
 
-저희 두 사람이 써 내려갈 다음 장의 시작에
-귀한 걸음 하시어 축복해 주시면 감사하겠습니다.`,
+저희 두 사람이 써 내려갈
+다음 장의 시작에 오셔서
+축복해 주시면 감사하겠습니다.`,
 
   transport: [
     { title: "주소",   desc: "서울 구로구 경인로 624 라마다 신도림 호텔" },
