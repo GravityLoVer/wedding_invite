@@ -19,7 +19,7 @@
 <style>
   :root{
     --bg:#fefefc; --paper:#f5f7f0; --ink:#3d3a36; --sub:#8a847c;
-    --line:#e1e7d8; --frame:#dce4d1; --frame-line:#b9c6aa; --accent:#6f8466; --accent-soft:#e4e9dc; --heart:#d99a8b;
+    --line:#e1e7d8; --frame:#dce4d1; --frame-line:#b9c6aa; --divider:#e3e9db; --accent:#6f8466; --accent-soft:#e4e9dc; --heart:#d99a8b;
     --serif:'Gowun Batang', serif; --sans:'Noto Sans KR', sans-serif;
     --en:'Edu QLD Hand', cursive;   /* 영문 폰트 */
     --point:'Gowun Dodum', sans-serif;   /* 강조 문구 폰트 */
@@ -84,7 +84,7 @@
   .parents b{font-weight:500}
   .parents small{color:var(--sub);font-size:13px;margin:0 4px}
   .contact-btn{margin-top:28px}
-  .when-where{margin:26px auto 0;font-family:var(--point);font-size:21px;line-height:1.5;color:#2e2b28}
+  .when-where{margin:26px auto 0;font-family:var(--point);font-size:19px;line-height:1.5;color:#2e2b28}
   .when-where small{display:block;font-size:inherit;color:inherit}
   .day-hwd{margin:0 0 28px !important;font-size:21px !important;letter-spacing:.2em !important;line-height:1.4}
 
@@ -106,9 +106,9 @@
   .dday{margin-top:28px;font-family:var(--serif);font-size:15px}
   .dday b{color:var(--accent);font-weight:700}
   .countdown{display:flex;justify-content:center;gap:10px;margin-top:18px}
-  .countdown div{background:var(--paper);border:1px solid var(--line);border-radius:10px;width:62px;padding:10px 0}
-  .countdown strong{display:block;font-family:var(--serif);font-size:20px;font-weight:400}
-  .countdown small{font-size:11px;color:var(--sub)}
+  .countdown div{background:#f1f4ec;border:none;border-radius:10px;width:62px;padding:10px 0 9px}
+  .countdown strong{display:block;font-family:var(--serif);font-size:20px;font-weight:400;line-height:1.3}
+  .countdown small{display:block;font-family:var(--en);font-size:12px;letter-spacing:.06em;color:#6f8466;line-height:1.2}
 
   /* Gallery : 한 장씩 옆으로 넘기기 */
   .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
@@ -182,7 +182,7 @@ body.locked{overflow:hidden}
 .p-date,.p-names{font-family:var(--en) !important}
 
 /* ── 섹션 사이 초록 가로선 ── */
-.wrap>section.fade+section.fade{background:linear-gradient(var(--frame-line),var(--frame-line)) top center/calc(100% - 12px) 1px no-repeat}
+.wrap>section.fade+section.fade{background:linear-gradient(var(--divider),var(--divider)) top center/calc(100% - 12px) 1px no-repeat}
 
 /* ── PC 화면(900px 이상): 맨 위만 [메인 | 인사말] 두 칸, 아래는 한 칸씩 가로선으로 구분 / 폰은 그대로 ── */
 @media (min-width:900px){
@@ -190,9 +190,9 @@ body.locked{overflow:hidden}
   .wrap>.divider{display:none}
   .hero{grid-column:1;grid-row:1}
   .greeting{grid-column:2;grid-row:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center;
-    background:linear-gradient(var(--frame-line),var(--frame-line)) left center/1px calc(100% - 12px) no-repeat}
+    background:linear-gradient(var(--divider),var(--divider)) left center/1px calc(100% - 12px) no-repeat}
   .wrap>section.fade:not(.greeting),.wrap>footer{grid-column:1/-1;padding-left:calc(50% - 215px)!important;padding-right:calc(50% - 215px)!important}
-  .intro{background:linear-gradient(var(--frame-line),var(--frame-line)) top center/calc(100% - 12px) 1px no-repeat}
+  .intro{background:linear-gradient(var(--divider),var(--divider)) top center/calc(100% - 12px) 1px no-repeat}
 }
 
 /* ── 초록 테두리 + 흰 바탕 ── */
@@ -208,6 +208,15 @@ body{background:var(--frame);padding:10px}
 .place-name small{font-weight:400 !important}
 .couple .who p b,h2{font-family:var(--point) !important;font-weight:400 !important;color:#2e2b28}
 .place-name{color:#2e2b28}
+
+/* ── 인사말 아래 시간·장소 ── */
+.g-info{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.g-info .g-div{display:block;width:150px;height:14px;margin-bottom:10px;
+  background:linear-gradient(var(--divider),var(--divider)) left center/58px 1px no-repeat,
+             linear-gradient(var(--divider),var(--divider)) right center/58px 1px no-repeat,
+             radial-gradient(circle,var(--accent) 2.6px,transparent 3px) center/14px 14px no-repeat}
+.greeting .g-info p{display:flex;align-items:center;gap:8px;font-family:var(--point);font-size:15px;line-height:1.4;white-space:nowrap;color:#2e2b28}
+.g-info svg{width:19px;height:19px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body class="locked">
@@ -242,6 +251,7 @@ body{background:var(--frame);padding:10px}
   <section class="greeting fade">
     <p class="label">INVITATION</p>
     <p id="greetingText"></p>
+    <div class="g-info" id="gInfo"></div>
   </section>
 
   <!-- 2-1. 신랑 · 신부 소개 -->
@@ -258,7 +268,7 @@ body{background:var(--frame);padding:10px}
     </div>
     <div class="when-where" id="whenWhere"></div>
     <div class="countdown" id="countdown"></div>
-    <p class="dday" id="dday"></p>
+    <p class="dday" id="dday" style="display:none"></p>
     <div style="margin-top:22px"><button class="btn" id="icsBtn">📅 내 캘린더에 저장</button></div>
   </section>
 
@@ -429,6 +439,15 @@ document.title = `${CONFIG.groom.name} ♥ ${CONFIG.bride.name} 결혼합니다`
 
 // Greeting
 $("greetingText").textContent = CONFIG.greeting;
+// 인사말 아래 : 시간 · 장소 (아이콘)
+(function(){
+  const ico={
+    clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    pin:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>'};
+  const ap=W.getHours()<12?"오전":(W.getHours()===12?"낮":"오후");
+  const t=`${W.getFullYear()}년 ${W.getMonth()+1}월 ${W.getDate()}일 ${DOW[W.getDay()]}요일 ${ap} ${W.getHours()%12||12}시${W.getMinutes()?` ${W.getMinutes()}분`:""}`;
+  $("gInfo").innerHTML=`<i class="g-div" aria-hidden="true"></i><p>${ico.clock}<span>${t}</span></p><p>${ico.pin}<span>${CONFIG.venue.name} ${CONFIG.venue.hall}</span></p>`;
+})();
 $("whenWhere").innerHTML = `${W.getFullYear()}년 ${W.getMonth()+1}월 ${W.getDate()}일 ${DOW[W.getDay()]}요일
   <small>${W.getHours()<12?"오전":(W.getHours()===12?"낮":"오후")} ${W.getHours()%12||12}시${W.getMinutes()?` ${W.getMinutes()}분`:""}</small>`;
 
@@ -456,7 +475,7 @@ function tick(){
     const s=Math.floor(diff/1000);
     const parts=[[Math.floor(s/86400),"DAYS"],[Math.floor(s%86400/3600),"HOUR"],[Math.floor(s%3600/60),"MIN"],[s%60,"SEC"]];
     $("countdown").innerHTML=parts.map(([v,l])=>`<div><strong>${v}</strong><small>${l}</small></div>`).join("");
-    $("dday").innerHTML=`${CONFIG.groom.name} ♥ ${CONFIG.bride.name}의 결혼식이 <b>${days}일</b> 남았습니다`;
+    $("dday").innerHTML=`${CONFIG.groom.name} ♥ ${CONFIG.bride.name}의 결혼식이<br><b>${days}일</b> 남았습니다`;
   } else {
     $("countdown").innerHTML="";
     $("dday").innerHTML= days===0 ? `<b>오늘</b> 결혼합니다 ♥` : `저희 결혼한 지 <b>${-days+1}일</b>째 입니다 ♥`;
