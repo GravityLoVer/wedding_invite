@@ -103,7 +103,7 @@
   .cal-grid .day{height:34px;display:flex;align-items:center;justify-content:center}
   .cal-grid .day.on span{background:none;color:var(--accent);border:1.5px solid var(--accent);width:34px;height:34px;border-radius:50%;
        display:flex;align-items:center;justify-content:center;font-weight:500}
-  .dday{margin-top:28px;font-family:var(--serif);font-size:15px}
+  .dday{margin-top:20px;font-family:var(--point);font-size:16px}
   .dday b{color:var(--accent);font-weight:700}
   .countdown{display:flex;justify-content:center;gap:10px;margin-top:18px}
   .countdown div{background:#f1f4ec;border:none;border-radius:10px;width:62px;padding:10px 0 9px}
@@ -219,10 +219,10 @@ body{background:var(--frame);padding:10px}
 .g-info svg{width:19px;height:19px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
 /* ── 지도 앱 링크 · 주소 복사 아이콘 ── */
-.map-links{margin:18px 0 4px;font-family:var(--point);font-size:15px;color:var(--ink);display:flex;justify-content:center;align-items:center;gap:14px}
-.map-links a{color:var(--ink);text-decoration:none;cursor:pointer}
-.map-links a:active{color:var(--accent)}
-.map-links i{font-style:normal;color:#c4cbb9;font-size:13px}
+.map-links{margin:0;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;font-family:var(--point);font-size:15px}
+.map-links a{color:var(--ink);text-decoration:none;cursor:pointer;padding:15px 0;text-align:center}
+.map-links a+a{border-left:1px solid var(--line)}
+.map-links a:active{background:var(--paper);color:var(--accent)}
 .copy-ico{border:none;background:none;padding:0 0 0 6px;vertical-align:-3px;cursor:pointer}
 .copy-ico svg{width:17px;height:17px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round}
 </style>
@@ -276,7 +276,7 @@ body{background:var(--frame);padding:10px}
     </div>
     <div class="when-where" id="whenWhere" style="display:none"></div>
     <div class="countdown" id="countdown"></div>
-    <p class="dday" id="dday" style="display:none"></p>
+    <p class="dday" id="dday"></p>
     <div style="margin-top:22px"><button class="btn" id="icsBtn">📅 내 캘린더에 저장</button></div>
   </section>
 
@@ -298,7 +298,7 @@ body{background:var(--frame);padding:10px}
     <iframe src="https://maps.google.com/maps?q=라마다+서울+신도림&z=16&output=embed" style="width:100%;height:240px;border:0;border-radius:12px;margin-bottom:14px" loading="lazy"></iframe>
     <div class="transport" id="transport"></div>
     <div class="map-links">
-      <a id="naverMap" target="_blank" rel="noopener">네이버지도</a><i>|</i><a id="kakaoMap" target="_blank" rel="noopener">카카오맵</a><i>|</i><a id="tmap">티맵</a>
+      <a id="naverMap" target="_blank" rel="noopener">네이버지도</a><a id="kakaoMap" target="_blank" rel="noopener">카카오맵</a><a id="tmap">티맵</a>
     </div>
   </section>
 
@@ -480,7 +480,7 @@ function tick(){
     const s=Math.floor(diff/1000);
     const parts=[[Math.floor(s/86400),"DAYS"],[Math.floor(s%86400/3600),"HOUR"],[Math.floor(s%3600/60),"MIN"],[s%60,"SEC"]];
     $("countdown").innerHTML=parts.map(([v,l])=>`<div><strong>${v}</strong><small>${l}</small></div>`).join("");
-    $("dday").innerHTML=`${CONFIG.groom.name} ♥ ${CONFIG.bride.name}의 결혼식이<br><b>${days}일</b> 남았습니다`;
+    $("dday").innerHTML=`결혼식까지 <b>${days}일</b> 남았습니다`;
   } else {
     $("countdown").innerHTML="";
     $("dday").innerHTML= days===0 ? `<b>오늘</b> 결혼합니다 ♥` : `저희 결혼한 지 <b>${-days+1}일</b>째 입니다 ♥`;
