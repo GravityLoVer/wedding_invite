@@ -28,7 +28,7 @@
        -webkit-font-smoothing:antialiased;line-height:1.8;word-break:keep-all}
   .wrap{max-width:430px;margin:0 auto;background:var(--bg);min-height:100vh;overflow:hidden}
   section{padding:72px 28px;text-align:center}
-  .label{font-family:var(--serif);letter-spacing:.35em;font-size:12px;color:var(--accent);margin-bottom:14px}
+  .label{font-family:var(--serif);letter-spacing:.2em;font-size:21px;line-height:1.4;color:var(--accent);margin-bottom:14px}
   h2{font-family:var(--serif);font-weight:400;font-size:21px;margin-bottom:32px}
   .divider{width:1px;height:40px;background:var(--line);margin:0 auto}
 
@@ -58,7 +58,7 @@
   .big-date i{position:absolute;left:50%;top:6px;width:1.5px;height:78px;background:var(--accent);transform:translateX(-50%) rotate(28deg)}
   .hwd{font-family:var(--serif);font-size:19px;color:var(--accent);letter-spacing:.04em;margin:18px 0 34px}
   .together{margin:14px 0 0;font-family:var(--serif)}
-  .tg-label{font-size:15px;color:var(--accent);letter-spacing:.08em;margin-bottom:8px}
+  .tg-label{font-size:21px;line-height:1.4;color:var(--accent);letter-spacing:.2em;margin-bottom:8px}
   .tg-time{font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
   .tg-time b{font-weight:400;font-size:inherit}
   .couple{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;text-align:left}
@@ -74,14 +74,13 @@
 
   /* Greeting */ 
   .greeting p{font-family:var(--serif);font-size:15px;line-height:2.2;white-space:pre-line}
-  .greeting .label{font-size:21px;letter-spacing:.2em;line-height:1.4}
   .parents{margin-top:44px;font-size:15px;line-height:2.3}
   .parents b{font-weight:500}
   .parents small{color:var(--sub);font-size:13px;margin:0 4px}
   .contact-btn{margin-top:28px}
-  .when-where{margin:0 auto 30px;font-family:var(--serif);font-size:16px;line-height:2}
+  .when-where{margin:26px auto 0;font-family:var(--serif);font-size:16px;line-height:2}
   .when-where small{display:block;font-size:14px;color:var(--sub)}
-  .day-hwd{margin:0 0 10px !important;font-size:22px !important}
+  .day-hwd{margin:0 0 28px !important;font-size:21px !important;letter-spacing:.2em !important;line-height:1.4}
 
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);
        background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:13px;padding:11px 20px;
@@ -200,12 +199,12 @@
 
   <!-- 3. 날짜 -->
   <section class="fade">
-    <p class="hwd day-hwd">Happy Wedding Day</p>
-    <div class="when-where" id="whenWhere"></div>
+    <p class="hwd day-hwd">Wedding Day</p>
     <div class="calendar">
       <p class="cal-title" id="calTitle"></p>
       <div class="cal-grid" id="calGrid"></div>
     </div>
+    <div class="when-where" id="whenWhere"></div>
     <div class="countdown" id="countdown"></div>
     <p class="dday" id="dday"></p>
     <div style="margin-top:22px"><button class="btn" id="icsBtn">📅 내 캘린더에 저장</button></div>
@@ -213,8 +212,7 @@
 
   <!-- 4. 갤러리 -->
   <section class="fade" style="padding-left:0;padding-right:0">
-    <p class="label">GALLERY</p>
-    <h2>우리의 순간</h2>
+    <p class="label" style="margin-bottom:28px">GALLERY</p>
     <div class="gallery" id="gallery"></div>
     <div class="g-nav">
       <button id="gPrev" aria-label="이전 사진">‹</button>
