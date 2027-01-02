@@ -22,7 +22,7 @@
     --line:#e1e7d8; --frame:#dce4d1; --frame-line:#b9c6aa; --accent:#6f8466; --accent-soft:#e4e9dc; --heart:#d99a8b;
     --serif:'Gowun Batang', serif; --sans:'Noto Sans KR', sans-serif;
     --en:'Edu QLD Hand', cursive;   /* 영문 폰트 */
-    --point:'Noto Sans KR', sans-serif;   /* 강조 문구 폰트 */
+    --point:'Gowun Dodum', sans-serif;   /* 강조 문구 폰트 */
     --greet:'Gowun Dodum', sans-serif;   /* 인사말 폰트 */
     --en-color:var(--accent);       /* 영문 글씨 색 : #b98b73 같은 색코드로 바꾸면 됨 */
   }
@@ -84,8 +84,8 @@
   .parents b{font-weight:500}
   .parents small{color:var(--sub);font-size:13px;margin:0 4px}
   .contact-btn{margin-top:28px}
-  .when-where{margin:26px auto 0;font-family:var(--serif);font-size:16px;line-height:2}
-  .when-where small{display:block;font-size:14px;color:var(--sub)}
+  .when-where{margin:26px auto 0;font-family:var(--point);font-size:21px;line-height:1.5;color:#2e2b28}
+  .when-where small{display:block;font-size:inherit;color:inherit}
   .day-hwd{margin:0 0 28px !important;font-size:21px !important;letter-spacing:.2em !important;line-height:1.4}
 
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);
@@ -205,9 +205,9 @@ body{background:var(--frame);padding:10px}
 
 /* ── 강조 문구 폰트 (마음 전하실 곳 · 식장 이름 · 신랑신부 이름) ── */
 .place-name,.couple .who p{font-family:var(--point) !important;font-weight:400 !important}
-.place-name{font-weight:500 !important}
 .place-name small{font-weight:400 !important}
-.couple .who p b,h2{font-family:var(--point) !important;font-weight:500 !important}
+.couple .who p b,h2{font-family:var(--point) !important;font-weight:400 !important;color:#2e2b28}
+.place-name{color:#2e2b28}
 </style>
 </head>
 <body class="locked">
@@ -429,7 +429,8 @@ document.title = `${CONFIG.groom.name} ♥ ${CONFIG.bride.name} 결혼합니다`
 
 // Greeting
 $("greetingText").textContent = CONFIG.greeting;
-$("whenWhere").innerHTML = `${W.getFullYear()}년 ${W.getMonth()+1}월 ${W.getDate()}일 ${DOW[W.getDay()]}요일 ${W.getHours()<12?"오전":(W.getHours()===12?"낮":"오후")} ${W.getHours()%12||12}시${W.getMinutes()?` ${W.getMinutes()}분`:""}`;
+$("whenWhere").innerHTML = `${W.getFullYear()}년 ${W.getMonth()+1}월 ${W.getDate()}일 ${DOW[W.getDay()]}요일
+  <small>${W.getHours()<12?"오전":(W.getHours()===12?"낮":"오후")} ${W.getHours()%12||12}시${W.getMinutes()?` ${W.getMinutes()}분`:""}</small>`;
 
 // Calendar
 $("calTitle").textContent = ["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"][W.getMonth()];
